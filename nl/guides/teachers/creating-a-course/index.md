@@ -16,9 +16,9 @@ Als je de nodige rechten hebt op Dodona, kan je eenvoudig zelf een cursus aanmak
 
 ![Cursusoverzichtspagina met de knop Maak een nieuwe cursus aan rechtsboven](./courses-new-link-nl.png)
 
-Om een nieuwe cursus aan te maken, zijn er twee opties. Ofwel vertrek je vanaf een reeds **bestaande cursus** en kopieer je de inhoud, ofwel maak je een **volledige nieuwe cursus** aan. Klik op een van de twee knoppen om je keuze te maken. Als je er voor kiest om met een lege cursus te beginnen kan je direct naar de [sectie over cursuseigenschappen](#cursuseigenschappen) gaan
+Om een nieuwe cursus aan te maken, zijn er twee opties. Ofwel vertrek je vanaf een reeds **bestaande cursus** en kopieer je de inhoud, ofwel maak je een **volledige nieuwe cursus** aan. Kies een van de twee opties om je keuze te maken. Als je er voor kiest om met een lege cursus te beginnen kan je direct naar de [sectie over cursuseigenschappen](#cursuseigenschappen) gaan
 
-![Menu voor een nieuwe cursus met de knoppen Bestaande cursus kopiëren en lege cursus](./course-new-options-nl.png)
+![Eerste stap van de pagina voor een nieuwe cursus met de opties Lege cursus en Bestaande cursus](./course-new-options-nl.png)
 
 ## Cursus kopiëren
 
@@ -39,7 +39,7 @@ Als je gekozen hebt om een bestaande cursus te kopiëren, dan krijg je een lijst
 
 Vervolgens moet je aangeven welke elementen van de cursus je wil overnemen. De reeksstructuur inclusief beschrijvingen worden altijd gekopieerd. Je kan dan nog kiezen of je de oefeningen, de deadlines en de cursusbeheerders wil overnemen. Vervolgens kan je er ook voor kiezen om de gekopieerde reeksen standaard allemaal op verborgen te zetten. Dit is zeer handig als je nog niet de volledige cursus wil vrijgeven aan je studenten.
 
-![Opties voor welke elementen over te nemen van de gekozen cursus: oefeningen, deadlines, beheerders en standaardzichtbaarheid van reeksen](./course-new-copy-nl.png)
+![De eerste twee stappen afgevinkt met hun antwoord eronder, en de opties voor welke elementen over te nemen van de gekozen cursus: oefeningen, deadlines, beheerders en standaardzichtbaarheid van reeksen](./course-new-copy-nl.png)
 
 ::: warning Privé-oefeningen zijn nog niet toegelaten in de kopie
 

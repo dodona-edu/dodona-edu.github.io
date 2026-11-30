@@ -16,9 +16,9 @@ If you have the necessary rights on Dodona, you can easily create a course yours
 
 ![Course overview page with the Create a new course button in the top right corner](./courses-new-link-en.png)
 
-To create a new course, there are two options. Either you start from an existing course and copy the content, or you create a completely new course. Click on one of the two buttons to make your choice. If you choose to start with an empty course, you can go directly to the [section on course properties](#course-properties).
+To create a new course, there are two options. Either you start from an existing course and copy the content, or you create a completely new course. Choose one of the two options to make your choice. If you choose to start with an empty course, you can go directly to the [section on course properties](#course-properties).
 
-![New course menu with the Copy existing course and empty course buttons](./course-new-options-en.png)
+![First step of the new course page with the Empty course and Existing course options](./course-new-options-en.png)
 
 ## Copy Course
 
@@ -39,7 +39,7 @@ If you have chosen to copy an existing course, you will see a list of all visibl
 
 Next, you need to specify which elements of the course you want to copy. The series structure, including descriptions, is always copied. You can then choose whether to copy the exercises, deadlines, and course administrators. You can also choose to set all copied series to hidden by default. This is very useful if you do not want to release the entire course to your students yet.
 
-![Options for which elements to copy from the chosen course: exercises, deadlines, administrators, and default series visibility](./course-new-copy-en.png)
+![The first two steps marked as done with their answers under them, and the options for which elements to copy from the chosen course: exercises, deadlines, administrators, and default series visibility](./course-new-copy-en.png)
 
 ::: warning Private exercises are not allowed in the copy yet
 
