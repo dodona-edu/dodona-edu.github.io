@@ -151,7 +151,7 @@ Upload your own configuration file when you want other Safe Exam Browser setting
 * If students may only open Dodona and the websites you allow, turn on the URL filter. The configuration tool turns it off by default, and Dodona keeps your choice: with the filter off, students can open any website.
 * Don't put passwords or other secrets in the file: every student who starts the assessment receives it.
 
-Dodona keeps your settings and only sets what the assessment needs: the start page, the quit page and the quit password, and rules in the URL filter that allow `dodona.be` and `sandbox.dodona.be`. A quit password or start page in your own file is therefore replaced.
+Dodona keeps your settings and only sets what the assessment needs: the start page, the quit page and the quit password, rules in the URL filter that allow `dodona.be` and `sandbox.dodona.be`, and the Back and Forward buttons in the toolbar, so students can go back to the series after opening an exercise. A quit password or start page in your own file is therefore replaced, and turning off Back and Forward in your own file has no effect. If your file hides the toolbar, the buttons are hidden with it.
 
 Dodona refuses a file, and keeps the previous one, when the file:
 
