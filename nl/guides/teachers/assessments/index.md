@@ -151,7 +151,7 @@ Upload je eigen configuratiebestand wanneer je andere instellingen voor Safe Exa
 * Mogen studenten enkel Dodona en de websites die jij toelaat openen, zet dan de URL-filter aan. De configuratietool zet die standaard uit, en Dodona behoudt je keuze: met de filter uit kunnen studenten elke website openen.
 * Zet geen wachtwoorden of andere geheimen in het bestand: elke student die de toets start, krijgt het.
 
-Dodona behoudt je instellingen en stelt enkel in wat de toets nodig heeft: de startpagina, de afsluitpagina en het afsluitwachtwoord, en regels in de URL-filter die `dodona.be` en `sandbox.dodona.be` toelaten. Een afsluitwachtwoord of startpagina in je eigen bestand wordt dus vervangen.
+Dodona behoudt je instellingen en stelt enkel in wat de toets nodig heeft: de startpagina, de afsluitpagina en het afsluitwachtwoord, regels in de URL-filter die `dodona.be` en `sandbox.dodona.be` toelaten, en de knoppen Vorige en Volgende in de werkbalk, zodat studenten na het openen van een oefening terug kunnen naar de reeks. Een afsluitwachtwoord of startpagina in je eigen bestand wordt dus vervangen, en Vorige en Volgende uitzetten in je eigen bestand heeft geen effect. Verbergt je bestand de werkbalk, dan verdwijnen de knoppen mee.
 
 Dodona weigert een bestand, en behoudt het vorige, als het bestand:
 
