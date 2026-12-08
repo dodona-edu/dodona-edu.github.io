@@ -109,8 +109,9 @@ Mogelijke weergaven van je indienstatus als er geen deadline is ingesteld of vó
   | indienstatus | icoontje | weergegeven als je |
   | --- | --- | --- |
   | `niet opgelost` | | geen oplossing hebt ingediend |
-| `verkeerd` | ![Verkeerd](../../../../images/course-status-icons/wrong.png) | laatste oplossing die je indiende verkeerd was |
+| `verkeerd` | ![Verkeerd](../../../../images/course-status-icons/wrong.png) | laatste oplossing die je indiende verkeerd was, en je nog nooit een correcte oplossing indiende |
 | `correct` | ![Correct](../../../../images/course-status-icons/correct.png) | laatste oplossing die je indiende correct was |
+| `verkeerd` (eerder opgelost) | ![Eerder opgelost, laatste ingediende oplossing is fout](../../../../images/course-status-icons/regressed.png) | laatste oplossing die je indiende verkeerd was, maar je eerder al een correcte oplossing indiende |
 
 Mogelijke weergaven van je indienstatus nadat de deadline verstreken is:
 
@@ -127,7 +128,7 @@ De laatste rij hierboven wordt niet gemarkeerd met een deadline-icoontje, maar m
 
 Als je **vóór het verstrijken van de deadline** van een oefeningenreeks een oplossing indient voor een oefening uit de oefeningenreeks, dan kan je indienstatus voor de oefening nog wijzigen omdat die indienstatus altijd gebaseerd is op je laatst ingediende oplossing vóór de deadline. Het is dus je eigen verantwoordelijkheid om ervoor te zorgen dat je laatst ingediende oplossing vóór de deadline ook je meest correcte oplossing is. Je kunt eventueel een voorgaande oplossing selecteren en opnieuw indienen.
 
-Dodona toont een **waarschuwingssymbool** naast je indienstatus van een oefening in een oefeningenreeks en in de lijst met recente op je startpagina als je laatst ingediende oplossing voor de oefening vóór de deadline van de oefeningenreeks een status heeft die slechter is dan de status van een oplossing voor de oefening die je daarvoor hebt ingediend. Je kunt eventueel een voorgaande oplossing selecteren en opnieuw indienen.
+Dodona toont een **waarschuwingssymbool** naast je indienstatus van een oefening in een oefeningenreeks en in de lijst met recente op je startpagina als je laatst ingediende oplossing voor de oefening vóór de deadline van de oefeningenreeks een status heeft die slechter is dan de status van een oplossing voor de oefening die je daarvoor hebt ingediend. Was een van die eerdere oplossingen correct, dan staat er vóór de oefening tot aan de deadline een oranje uitroepteken in plaats van een rood kruisje. Je kunt eventueel een voorgaande oplossing selecteren en opnieuw indienen.
 
 ![Reekskaart met een waarschuwingsdriehoek naast de Fout-status van een oefening die voorheen correct was](./deadline-warning-nl.png)
 

@@ -108,8 +108,9 @@ Possible displays of your submission status if no deadline is set or before the 
 | Submission Status | Icon                                                                     | Displayed if you                                     |
 | --- |---------------------------------------------------------------------------|-------------------------------------------------------|
 | `not solved` |                                                                             | have not submitted a solution                          |
-| `incorrect` | ![Incorrect](../../../../images/course-status-icons/wrong.png)            | the last solution you submitted was incorrect          |
+| `incorrect` | ![Incorrect](../../../../images/course-status-icons/wrong.png)            | the last solution you submitted was incorrect, and you never submitted a correct one |
 | `correct` | ![Correct](../../../../images/course-status-icons/correct.png)            | the last solution you submitted was correct            |
+| `incorrect` (solved earlier) | ![Solved earlier, latest submission is wrong](../../../../images/course-status-icons/regressed.png) | the last solution you submitted was incorrect, but you submitted a correct solution before |
 
 Possible displays of your submission status after the deadline has expired:
 
@@ -126,7 +127,7 @@ The last row above is marked with a small info icon (ⓘ) next to the status ins
 
 If you submit a solution for an exercise from an exercise series **before the deadline expires**, your submission status for the exercise can still change because that submission status is always based on your last submitted solution before the deadline. It is your responsibility to ensure that your last submitted solution before the deadline is also your most correct solution. You can optionally select a previous solution and resubmit it.
 
-Dodona displays a **warning symbol** next to your submission status for an exercise in an exercise series if your last submitted solution for the exercise before the deadline of the exercise series has a status that is worse than the status of a solution for the exercise that you submitted before. You can optionally select a previous solution and resubmit it.
+Dodona displays a **warning symbol** next to your submission status for an exercise in an exercise series if your last submitted solution for the exercise before the deadline of the exercise series has a status that is worse than the status of a solution for the exercise that you submitted before. If one of those earlier solutions was correct, the icon in front of the exercise is an orange exclamation mark instead of a red cross until the deadline passes. You can optionally select a previous solution and resubmit it.
 
 ![Series card with a warning triangle next to the Wrong status of an exercise that was previously correct](./deadline-warning-en.png)
 

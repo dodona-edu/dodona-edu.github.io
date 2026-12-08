@@ -1829,6 +1829,17 @@ shots:
       selector: '.activity-table i.mdi-alert.colored-warning'
     notes: uses the already-seeded Curling correct-then-wrong sequence (series 141), no extra state needed.
 
+  - id: icon-course-regressed
+    path: images/course-status-icons/regressed.png
+    url: /en/courses/29/
+    crop:
+      selector: '.activity-table i.mdi-exclamation-thick.colored-warning'
+    notes: |
+      Orange exclamation mark for an exercise solved earlier whose latest submission is
+      wrong (dodona-edu/dodona#10154), in a series whose deadline has not passed. Same
+      seeded Curling correct-then-wrong sequence as icon-course-warning-best-not-last.
+      First captured ad hoc from a staged demo course (no course 29 in the current seed).
+
   - id: icon-course-info-correct-after-deadline
     path: images/course-status-icons/info-correct-after-deadline.png
     url: /en/courses/29/
