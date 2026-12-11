@@ -11,7 +11,7 @@ Widgets are a preview: they are still in development and not yet available
 for use in courses. What this page describes can still change.
 :::
 
-A widget is an element you place in the Markdown description of an exercise or a reading activity with a directive. You define it in a separate YAML file, the **widget file**. Today there is one widget that works in every description: the [flashcard](#flashcard). Questions, such as an open question or a multiple-choice question, only work in a composite exercise.
+A widget is an element you place in the Markdown description of an exercise or a reading activity with a directive. You define it in a separate YAML file, the **widget file**. Today there is one widget that works in every description: the [flashcard](#flashcard). Questions, such as an open question or a multiple-choice question, only work in the activity type described on the [Exercises](/en/references/exercises/) page.
 
 ## The directive
 
