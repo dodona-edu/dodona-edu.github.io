@@ -11,7 +11,7 @@ Widgets zijn een preview: ze zijn nog in ontwikkeling en nog niet
 beschikbaar om in cursussen te gebruiken. Wat deze pagina beschrijft, kan nog veranderen.
 :::
 
-Een widget is een element dat je met een directive in de Markdown-beschrijving van een oefening of een leesactiviteit plaatst. Die definieer je in een apart YAML-bestand, het **widgetbestand**. Vandaag is er één widget die in elke beschrijving werkt: de [flashcard](#flashcard). Vragen, zoals een open vraag of een meerkeuzevraag, werken enkel in een samengestelde oefening.
+Een widget is een element dat je met een directive in de Markdown-beschrijving van een oefening of een leesactiviteit plaatst. Die definieer je in een apart YAML-bestand, het **widgetbestand**. Vandaag is er één widget die in elke beschrijving werkt: de [flashcard](#flashcard). Vragen, zoals een open vraag of een meerkeuzevraag, werken enkel in een [samengestelde oefening](/nl/references/composite-exercises/).
 
 ## De directive
 
