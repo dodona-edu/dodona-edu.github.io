@@ -405,3 +405,12 @@ Note that by default, you can't use Markdown inside an HTML tag. If you want to 
     Peek a **boo**!
 </details>
 ```
+
+## Widgets
+
+::: warning Preview
+Widgets are a preview: they are still in development and not yet available
+for use in courses. What this page describes can still change.
+:::
+
+In a Markdown description you can place widgets, such as a flashcard, with a `::widget` directive. The widget itself is defined in a separate YAML file. See [Widgets](/en/references/exercise-description/widgets) for the directive, the widget files and the flashcard.
