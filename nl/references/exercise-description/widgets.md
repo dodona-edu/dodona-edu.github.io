@@ -60,6 +60,10 @@ Een widgetbestand maakt deel uit van je repository, dus in een openbare reposito
 - **`front`** (tekst, verplicht): de tekst op de voorkant.
 - **`back`** (tekst, verplicht): de tekst op de achterkant.
 
+![Een flashcard met de vraag op de voorkant en een knop Toon de achterkant](./flashcard-front-nl.png =544x)
+
+![Dezelfde flashcard omgedraaid, met het antwoord op de achterkant en een knop Toon de voorkant](./flashcard-back-nl.png =544x)
+
 Beide teksten kunnen een [tekst per taal](#teksten-per-taal) zijn. Het is gewone tekst: Markdown en HTML worden getoond zoals je ze typt. Wiskundige formules worden aan beide kanten opgemaakt met dezelfde scheidingstekens als de rest van de beschrijving: `$$...$$` inline, `\(...\)` inline en `\[...\]` op een eigen regel. Een enkele `$` is geen scheidingsteken. Zie [Wiskundige formules](/nl/references/exercise-description/#wiskundige-formules).
 
 ```yaml

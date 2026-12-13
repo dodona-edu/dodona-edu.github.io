@@ -60,6 +60,10 @@ A widget file is part of your repository, so in a public repository anyone can r
 - **`front`** (text, required): the text on the front.
 - **`back`** (text, required): the text on the back.
 
+![A flashcard showing the question on its front and a Show the back button](./flashcard-front-en.png =544x)
+
+![The same flashcard turned around, showing the answer on its back and a Show the front button](./flashcard-back-en.png =544x)
+
 Both texts can be a [text per language](#texts-per-language). They are plain text: Markdown and HTML are shown as typed. Math is formatted on both sides with the same delimiters as the rest of the description: `$$...$$` inline, `\(...\)` inline and `\[...\]` on its own line. A single `$` is not a delimiter. See [Math snippets](/en/references/exercise-description/#math-snippets).
 
 ```yaml
