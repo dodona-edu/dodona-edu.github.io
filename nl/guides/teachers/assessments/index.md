@@ -149,7 +149,8 @@ Upload je eigen configuratiebestand wanneer je andere instellingen voor Safe Exa
 
 * Stel geen instellingenwachtwoord in: Dodona kan een versleuteld bestand niet lezen.
 * Mogen studenten enkel Dodona en de websites die jij toelaat openen, zet dan de URL-filter aan. De configuratietool zet die standaard uit, en Dodona behoudt je keuze: met de filter uit kunnen studenten elke website openen.
-* Laat `Use full screen mode` en `Hide toolbar as default (Mac)` uit, allebei op het tabblad `User Interface`, als studenten de toets op een Mac maken. Op macOS verbergen ze allebei de werkbalk, en daarmee de knoppen Vorige en Volgende waarmee studenten na het openen van een oefening terug naar de reeks gaan. Op Windows blijft de werkbalk staan in volledig scherm.
+* Zet geen wachtwoorden of andere geheimen in het bestand: elke student die de toets start, krijgt het.
+* Maken studenten de toets op een Mac, laat dan `Use full screen mode` en `Hide toolbar as default (Mac)` uit (allebei op het tabblad `User Interface`). Op macOS verbergen die allebei de werkbalk, en daarmee de knoppen vorige en volgende waarmee studenten na het openen van een oefening terug naar de reeks gaan. Op Windows blijft de werkbalk zichtbaar in volledig scherm.
 
 Een paar instellingen stelt Dodona altijd zelf in, wat er ook in je bestand staat: zie [wat Dodona instelt in je bestand](#wat-dodona-instelt-in-je-bestand).
 
@@ -164,23 +165,23 @@ De melding onder het veld noemt het geweigerde bestand en de reden. Om je bestan
 
 #### Wat Dodona instelt in je bestand
 
-Dodona behoudt je instellingen, behalve die welke de toets nodig heeft. Die stelt het altijd zelf in, wat er ook in je eigen bestand staat, dus ze wijzigen in je bestand heeft geen effect. De namen zijn die uit de configuratietool op Windows, en het tabblad onder elke naam linkt naar de uitleg in de (Engelstalige) handleiding van Safe Exam Browser.
+Dodona neemt je instellingen over, op een paar na die de toets nodig heeft. Die stelt Dodona altijd zelf in, wat er ook in je bestand staat: ze aanpassen in je bestand heeft dus geen effect. De namen hieronder komen uit de configuratietool op Windows. Onder elke naam staat het tabblad waar je de instelling vindt, met een link naar de (Engelstalige) handleiding van Safe Exam Browser.
 
-| Instelling | Dodona zet | Waarom |
+| Instelling | Dodona stelt in | Waarom |
 |---|---|---|
 | `Start URL`<br>tabblad [General](https://safeexambrowser.org/windows/win_usermanual_en.html#GeneralPane) | De startpagina van de toets | Meldt de student aan en opent de toets |
 | `Allow Query Parameter`<br>tabblad [Exam](https://safeexambrowser.org/windows/win_usermanual_en.html#ExamPane) | Aan | Zonder deze instelling kan de startpagina de student niet aanmelden |
 | `Allow user to quit SEB` en `Quit/unlock password`<br>tabblad [General](https://safeexambrowser.org/windows/win_usermanual_en.html#GeneralPane) | Aan, met het afsluitwachtwoord uit het reeksformulier | Je kan Safe Exam Browser afsluiten op het toestel van een student die vastzit |
 | `Link to quit SEB after exam`<br>tabblad [Exam](https://safeexambrowser.org/windows/win_usermanual_en.html#ExamPane) | De afsluitpagina van Dodona | Sluit Safe Exam Browser af wanneer een student de toets afrondt |
-| `Ask user to confirm quitting` en `Restart session instead of quitting`<br>tabblad [Exam](https://safeexambrowser.org/windows/win_usermanual_en.html#ExamPane) | Uit | Wanneer een student de toets afrondt, sluit Safe Exam Browser af zonder te vragen, in plaats van de toets opnieuw te starten |
-| `Use Browser Exam Key and Configuration Key`<br>tabblad [Exam](https://safeexambrowser.org/windows/win_usermanual_en.html#ExamPane) | Aan | Dodona controleert dat studenten de toets maken in Safe Exam Browser met deze instellingen, en niet in een andere browser |
+| `Ask user to confirm quitting` en `Restart session instead of quitting`<br>tabblad [Exam](https://safeexambrowser.org/windows/win_usermanual_en.html#ExamPane) | Uit | Rondt een student de toets af, dan sluit Safe Exam Browser meteen af: zonder om bevestiging te vragen en zonder de toets opnieuw te starten |
+| `Use Browser Exam Key and Configuration Key`<br>tabblad [Exam](https://safeexambrowser.org/windows/win_usermanual_en.html#ExamPane) | Aan | Dodona controleert dat studenten de toets maken in Safe Exam Browser met de correcte instellingen, en niet in een andere browser |
 | `Allow navigating back/forward in exam`<br>tabblad [Browser](https://safeexambrowser.org/windows/win_usermanual_en.html#BrowserPane) | Aan | Studenten kunnen na het openen van een oefening terug naar de reeks |
-| `Enable browser window toolbar`<br>tabblad [User Interface](https://safeexambrowser.org/windows/win_usermanual_en.html#AppearancePane) | Aan | Safe Exam Browser toont Vorige en Volgende enkel in de werkbalk |
-| `Use SEB settings file for`<br>tabblad [Config File](https://safeexambrowser.org/windows/win_usermanual_en.html#ConfigFilePane) | `starting an exam` | Je instellingen gelden enkel tijdens de toets, en vervangen de eigen instellingen van Safe Exam Browser bij de student niet |
+| `Enable browser window toolbar`<br>tabblad [User Interface](https://safeexambrowser.org/windows/win_usermanual_en.html#AppearancePane) | Aan | Safe Exam Browser toont de knoppen vorige en volgende enkel in de werkbalk |
+| `Use SEB settings file for`<br>tabblad [Config File](https://safeexambrowser.org/windows/win_usermanual_en.html#ConfigFilePane) | `starting an exam` | Je instellingen gelden enkel tijdens de toets: daarna gebruikt Safe Exam Browser bij de student weer zijn eigen instellingen |
 | Regels in de URL-filter<br>tabblad [Network, Filter](https://safeexambrowser.org/windows/win_usermanual_en.html#NetworkPaneFilterSection) | Regels die `dodona.be` en `sandbox.dodona.be` toelaten, na je eigen regels | Studenten kunnen Dodona altijd bereiken, wat je eigen regels ook toelaten |
-| `Filter also embedded content`<br>tabblad [Network, Filter](https://safeexambrowser.org/windows/win_usermanual_en.html#NetworkPaneFilterSection) | Uit | Op macOS zou Safe Exam Browser daardoor overschakelen naar zijn oude, verouderde browserengine |
+| `Filter also embedded content`<br>tabblad [Network, Filter](https://safeexambrowser.org/windows/win_usermanual_en.html#NetworkPaneFilterSection) | Uit | Op macOS zou Safe Exam Browser daardoor overschakelen naar zijn verouderde browserengine |
 | `Load Start URL` of `Connect to SEB Server` (enkel macOS)<br>tabblad [General](https://safeexambrowser.org/macosx/mac_usermanual_en.html#GeneralPane) | `Load Start URL` | Dodona start de toets zelf, dus een SEB Server is niet nodig |
-| `Select Browser Engine Policy` (enkel macOS)<br>tabblad [Browser](https://safeexambrowser.org/macosx/mac_usermanual_en.html#BrowserPane) | `Force Modern` | Safe Exam Browser gebruikt zijn huidige browserengine, niet de verouderde oude |
+| `Select Browser Engine Policy` (enkel macOS)<br>tabblad [Browser](https://safeexambrowser.org/macosx/mac_usermanual_en.html#BrowserPane) | `Force Modern` | Safe Exam Browser gebruikt zijn huidige browserengine, niet de verouderde |
 
 Of de URL-filter aan staat (`Activate URL filtering`), blijft jouw keuze.
 
