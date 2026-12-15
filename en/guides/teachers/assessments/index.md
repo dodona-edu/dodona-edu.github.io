@@ -163,7 +163,7 @@ Dodona refuses a file, and keeps the previous one, when the file:
 
 The message under the field names the refused file and the reason. To remove your file, click the bin next to the field and save the form.
 
-### What Dodona sets in your file
+#### What Dodona sets in your file
 
 Dodona keeps your settings, except for the ones the assessment needs. It always sets these, whatever your own file says, so changing them in your file has no effect. The names are the ones in the configuration tool on Windows, and the tab under each name links to its description in Safe Exam Browser's manual.
 

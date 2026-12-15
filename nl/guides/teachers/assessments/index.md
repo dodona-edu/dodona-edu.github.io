@@ -162,7 +162,7 @@ Dodona weigert een bestand, en behoudt het vorige, als het bestand:
 
 De melding onder het veld noemt het geweigerde bestand en de reden. Om je bestand te verwijderen, klik je op de prullenbak naast het veld en bewaar je het formulier.
 
-### Wat Dodona instelt in je bestand
+#### Wat Dodona instelt in je bestand
 
 Dodona behoudt je instellingen, behalve die welke de toets nodig heeft. Die stelt het altijd zelf in, wat er ook in je eigen bestand staat, dus ze wijzigen in je bestand heeft geen effect. De namen zijn die uit de configuratietool op Windows, en het tabblad onder elke naam linkt naar de uitleg in de (Engelstalige) handleiding van Safe Exam Browser.
 
