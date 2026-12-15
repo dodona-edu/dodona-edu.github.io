@@ -149,9 +149,9 @@ Upload je eigen configuratiebestand wanneer je andere instellingen voor Safe Exa
 
 * Stel geen instellingenwachtwoord in: Dodona kan een versleuteld bestand niet lezen.
 * Mogen studenten enkel Dodona en de websites die jij toelaat openen, zet dan de URL-filter aan. De configuratietool zet die standaard uit, en Dodona behoudt je keuze: met de filter uit kunnen studenten elke website openen.
-* Zet geen wachtwoorden of andere geheimen in het bestand: elke student die de toets start, krijgt het.
+* Laat `Use full screen mode` en `Hide toolbar as default (Mac)` uit, allebei op het tabblad `User Interface`, als studenten de toets op een Mac maken. Op macOS verbergen ze allebei de werkbalk, en daarmee de knoppen Vorige en Volgende waarmee studenten na het openen van een oefening terug naar de reeks gaan. Op Windows blijft de werkbalk staan in volledig scherm.
 
-Dodona behoudt je instellingen en stelt enkel in wat de toets nodig heeft: de startpagina, de afsluitpagina en het afsluitwachtwoord, regels in de URL-filter die `dodona.be` en `sandbox.dodona.be` toelaten, en de knoppen Vorige en Volgende in de werkbalk, zodat studenten na het openen van een oefening terug kunnen naar de reeks. Een afsluitwachtwoord of startpagina in je eigen bestand wordt dus vervangen, en Vorige en Volgende uitzetten in je eigen bestand heeft geen effect. Verbergt je bestand de werkbalk, dan verdwijnen de knoppen mee.
+Een paar instellingen stelt Dodona altijd zelf in, wat er ook in je bestand staat: zie [wat Dodona instelt in je bestand](#wat-dodona-instelt-in-je-bestand).
 
 Dodona weigert een bestand, en behoudt het vorige, als het bestand:
 
@@ -161,6 +161,20 @@ Dodona weigert een bestand, en behoudt het vorige, als het bestand:
 * een blokkeerregel in de URL-filter heeft die Dodona kan blokkeren, zoals `*` of `dodona.be`. Een blokkeerregel met een reguliere expressie wordt altijd geweigerd, omdat Dodona die niet kan controleren: gebruik een regel zonder reguliere expressie, zoals `facebook.com`.
 
 De melding onder het veld noemt het geweigerde bestand en de reden. Om je bestand te verwijderen, klik je op de prullenbak naast het veld en bewaar je het formulier.
+
+### Wat Dodona instelt in je bestand
+
+Dodona behoudt je instellingen, behalve die welke de toets nodig heeft. Die stelt het altijd zelf in, wat er ook in je eigen bestand staat, dus ze wijzigen in je bestand heeft geen effect. De namen zijn die uit de configuratietool op Windows, met het tabblad waar je ze vindt:
+
+* `Start URL` (`General`): de startpagina van de toets, die de student aanmeldt. `Allow Query Parameter` (`Exam`) staat aan, zodat de startpagina de aanmelding krijgt.
+* `Allow user to quit SEB` (`General`) staat aan, met het afsluitwachtwoord uit het reeksformulier als `Quit/unlock password`.
+* `Link to quit SEB after exam` (`Exam`): de pagina die Safe Exam Browser afsluit na de toets. `Ask user to confirm quitting` en `Restart session instead of quitting` staan uit, zodat Safe Exam Browser afsluit zonder te vragen.
+* `Use Browser Exam Key and Configuration Key` (`Exam`) staat aan: daarmee controleert Dodona dat studenten de toets maken in Safe Exam Browser, met deze configuratie.
+* `Allow navigating back/forward in exam` (`Browser`) en `Enable browser window toolbar` (`User Interface`) staan aan: studenten krijgen de knoppen Vorige en Volgende in de werkbalk.
+* `Use SEB settings file for` (`Config File`) staat op `starting an exam`: het bestand start de toets en wijzigt de eigen instellingen van Safe Exam Browser bij de student niet.
+* De URL-filter (`Network`, dan `Filter`): regels die `dodona.be` en `sandbox.dodona.be` toelaten, komen na je eigen regels, en `Filter also embedded content` staat uit, omdat Safe Exam Browser op macOS daardoor terugvalt op zijn verouderde browserengine. Of de filter aan staat, blijft jouw keuze.
+
+Safe Exam Browser op macOS heeft nog twee instellingen die Dodona instelt: `Load Start URL` in plaats van `Connect to SEB Server` (`General`), zodat de toets vanuit Dodona start, en `Force Modern` als `Select Browser Engine Policy` (`Browser`).
 
 ### Wat je studenten nodig hebben en zien
 
