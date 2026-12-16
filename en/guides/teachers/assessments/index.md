@@ -150,8 +150,9 @@ Upload your own configuration file when you want other Safe Exam Browser setting
 * Don't set a settings password: Dodona can't read an encrypted file.
 * If students may only open Dodona and the websites you allow, turn on the URL filter. The configuration tool turns it off by default, and Dodona keeps your choice: with the filter off, students can open any website.
 * Don't put passwords or other secrets in the file: every student who starts the assessment receives it.
+* Leave `Use full screen mode` and `Hide toolbar as default (Mac)` off, both on the `User Interface` tab, if students take the assessment on a Mac. On macOS, both hide the toolbar, and with it the Back and Forward buttons that students use to go back to the series after opening an exercise. On Windows, the toolbar stays in full screen mode.
 
-Dodona keeps your settings and only sets what the assessment needs: the start page, the quit page and the quit password, rules in the URL filter that allow `dodona.be` and `sandbox.dodona.be`, and the Back and Forward buttons in the toolbar, so students can go back to the series after opening an exercise. A quit password or start page in your own file is therefore replaced, and turning off Back and Forward in your own file has no effect. If your file hides the toolbar, the buttons are hidden with it.
+A few settings are always set by Dodona, whatever your file says: see [what Dodona sets in your file](#what-dodona-sets-in-your-file).
 
 Dodona refuses a file, and keeps the previous one, when the file:
 
@@ -161,6 +162,28 @@ Dodona refuses a file, and keeps the previous one, when the file:
 * has a block rule in its URL filter that could block Dodona, such as `*` or `dodona.be`. A block rule with a regular expression is always refused, because Dodona can't check it: use a rule without a regular expression, such as `facebook.com`.
 
 The message under the field names the refused file and the reason. To remove your file, click the bin next to the field and save the form.
+
+#### What Dodona sets in your file
+
+Dodona keeps your settings, except for the ones the assessment needs. It always sets these, whatever your own file says, so changing them in your file has no effect. The names are the ones in the configuration tool on Windows, and the tab under each name links to its description in Safe Exam Browser's manual.
+
+| Setting | Dodona sets | Why |
+|---|---|---|
+| `Start URL`<br>tab [General](https://safeexambrowser.org/windows/win_usermanual_en.html#GeneralPane) | The start page of the assessment | Signs the student in and opens the assessment |
+| `Allow Query Parameter`<br>tab [Exam](https://safeexambrowser.org/windows/win_usermanual_en.html#ExamPane) | On | Without it, the start page can't sign the student in |
+| `Allow user to quit SEB` and `Quit/unlock password`<br>tab [General](https://safeexambrowser.org/windows/win_usermanual_en.html#GeneralPane) | On, with the quit password from the series form | You can close Safe Exam Browser on the device of a student who is stuck |
+| `Link to quit SEB after exam`<br>tab [Exam](https://safeexambrowser.org/windows/win_usermanual_en.html#ExamPane) | Dodona's quit page | Closes Safe Exam Browser when a student finalizes the assessment |
+| `Ask user to confirm quitting` and `Restart session instead of quitting`<br>tab [Exam](https://safeexambrowser.org/windows/win_usermanual_en.html#ExamPane) | Off | When a student finishes the assessment, Safe Exam Browser closes without asking, instead of starting the assessment over |
+| `Use Browser Exam Key and Configuration Key`<br>tab [Exam](https://safeexambrowser.org/windows/win_usermanual_en.html#ExamPane) | On | Dodona checks that students take the assessment in Safe Exam Browser with the correct settings, not in another browser |
+| `Allow navigating back/forward in exam`<br>tab [Browser](https://safeexambrowser.org/windows/win_usermanual_en.html#BrowserPane) | On | Students can go back to the series after opening an exercise |
+| `Enable browser window toolbar`<br>tab [User Interface](https://safeexambrowser.org/windows/win_usermanual_en.html#AppearancePane) | On | Safe Exam Browser only shows the Back and Forward buttons in the toolbar |
+| `Use SEB settings file for`<br>tab [Config File](https://safeexambrowser.org/windows/win_usermanual_en.html#ConfigFilePane) | `starting an exam` | Your settings only apply during the assessment: afterwards, the student's Safe Exam Browser goes back to its own settings |
+| Rules in the URL filter<br>tab [Network, Filter](https://safeexambrowser.org/windows/win_usermanual_en.html#NetworkPaneFilterSection) | Rules that allow `dodona.be` and `sandbox.dodona.be`, after your own rules | You don't need to add these two domains to your allow list |
+| `Filter also embedded content`<br>tab [Network, Filter](https://safeexambrowser.org/windows/win_usermanual_en.html#NetworkPaneFilterSection) | Off | On macOS, it would switch Safe Exam Browser to its deprecated browser engine |
+| `Load Start URL` or `Connect to SEB Server` (macOS only)<br>tab [General](https://safeexambrowser.org/macosx/mac_usermanual_en.html#GeneralPane) | `Load Start URL` | Dodona starts the assessment itself, so no SEB Server is needed |
+| `Select Browser Engine Policy` (macOS only)<br>tab [Browser](https://safeexambrowser.org/macosx/mac_usermanual_en.html#BrowserPane) | `Force Modern` | Safe Exam Browser uses its current browser engine, not the deprecated one |
+
+Whether the URL filter is on (`Activate URL filtering`) stays your choice.
 
 ### What your students need and see
 
