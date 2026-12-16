@@ -69,13 +69,17 @@ This determines whether users can see the exercise series. The following values 
 When creating a series that is only visible via secret link, a secret link is automatically generated to provide access to this series.
 Without this link, users cannot see this exercise series.
 
+A student who opened the secret link once keeps access to the series afterwards, also in a later session or on another device, without needing the link again.
+Students who never opened the link cannot open the series or its learning activities, and cannot submit solutions in it, even with a direct link to one of its activities.
+
 You can find the secret link for an exercise series at the bottom of the edit page for that series.
 
 ![Secret link field at the bottom of the series edit page](./series-hidden-link-en.png)
 
 You can easily generate a new secret link by clicking the renew button.
 This can be useful if you accidentally shared the link with someone who should not have it.
-Note that the old link will no longer work once you generate a new one.
+Note that the old link will no longer work once you generate a new one, and that students who opened the old link lose their access until they open the new one.
+Students who already started an assessment in the series keep their access.
 
 ![Renew button next to the secret link field](./series-hidden-link-reset-en.png)
 

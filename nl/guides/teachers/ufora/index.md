@@ -37,6 +37,8 @@ Nadat je een reeks kiest, vraagt Dodona `Wat wil je toevoegen?`:
 - `Hele reeks` (standaard) voegt één link naar de volledige reeks toe.
 - `Specifieke leeractiviteiten` toont alle oefeningen binnen die reeks. Met behulp van de ctrl-knop (of command op een mac) op je toetsenbord kan je een of meer oefeningen selecteren.
 
+Voor een reeks die enkel zichtbaar is via haar [geheime link](../series-settings/#geheime-link) kan je enkel de hele reeks toevoegen, omdat studenten ze enkel via die link kunnen openen. In plaats van de keuze hierboven toont Dodona dan `Deze reeks is verborgen. Studenten kunnen ze enkel openen via haar link, dus je kunt enkel de hele reeks toevoegen.`
+
 ![select activity](./select-activity.png)
 
 Klik vervolgens op de knop `Bevestigen` om de reeks of de geselecteerde oefeningen aan Ufora toe te voegen.

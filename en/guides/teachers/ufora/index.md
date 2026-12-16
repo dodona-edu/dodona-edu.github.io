@@ -38,6 +38,8 @@ After you select an exercise series, Dodona asks `What do you want to add?`:
 - `Entire series` (the default) adds one link to the whole series.
 - `Specific activities` shows all exercises of that series. Using the ctrl button (or command on a Mac) on your keyboard, you can select one or more exercises.
 
+For a series that is only visible via its [secret link](../series-settings/#secret-link), you can only add the entire series, because students can only open it through that link. Instead of the choice above, Dodona then shows `This series is hidden. Students can only open it through its link, so you can only add the entire series.`
+
 ![select activity](./select-activity.png)
 
 Next, click on the `Confirm` button to add the series or the selected exercises to Ufora.
