@@ -87,6 +87,7 @@ Each tab offers different actions to adjust the registration status of the corre
 * `Pending`: all course users for whom there is still an open registration request awaiting handling by a course manager.
   By clicking the `Accept` button (a checkmark icon), you approve the registration request. You can reject it with the `Decline` button (a garbage bin icon).
   With `Accept all` and `Decline all` above the table, you can handle all pending requests at once.
+  If you searched or filtered the list, these buttons only handle the pending requests that the list shows.
   This tab is only visible if the course uses moderated registration.
 
 * `Unregistered`: all course users who were once registered but have since unsubscribed.
