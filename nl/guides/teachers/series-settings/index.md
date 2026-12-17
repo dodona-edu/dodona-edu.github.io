@@ -60,11 +60,15 @@ Dit bepaalt of gebruikers de oefeningenreeks kunnen zien. Voor deze eigenschap k
 
 Bij het aanmaken van een oefeningenreeks die enkel zichtbaar is via de geheime link wordt automatisch een geheime link gegenereerd om toegang te geven tot deze reeks. Zonder deze link kunnen gebruikers deze oefeningenreeks niet zien.
 
+Een student die de geheime link één keer geopend heeft, houdt daarna toegang tot de reeks, ook in een latere sessie of op een ander toestel, zonder de link opnieuw nodig te hebben.
+Studenten die de link nooit geopend hebben, kunnen de reeks en haar leeractiviteiten niet openen en er geen oplossingen in indienen, ook niet met een rechtstreekse link naar een van haar leeractiviteiten.
+
 De geheime link voor een oefeningenreeks kan je onderaan de bewerk-pagina voor die reeks vinden.
 
 ![Veld met de geheime link onderaan de bewerkpagina van de reeks](./series-hidden-link-nl.png)
 
-Je kan eenvoudig een nieuwe geheime link genereren door op de vernieuwknop te klikken. Dit kan je bijvoorbeeld doen als je per ongeluk de link kenbaar hebt gemaakt aan iemand die ze niet zou mogen zien. Hou er wel rekening mee dat de oude link niet meer zal werken van zodra je een nieuwe genereert.
+Je kan eenvoudig een nieuwe geheime link genereren door op de vernieuwknop te klikken. Dit kan je bijvoorbeeld doen als je per ongeluk de link kenbaar hebt gemaakt aan iemand die ze niet zou mogen zien. Hou er wel rekening mee dat de oude link niet meer zal werken van zodra je een nieuwe genereert, en dat studenten die de oude link geopend hebben hun toegang verliezen tot ze de nieuwe link openen.
+Studenten die al een toets in de reeks gestart zijn, behouden hun toegang.
 
 ![Vernieuwknop naast het veld met de geheime link](./series-hidden-link-reset-nl.png)
 
