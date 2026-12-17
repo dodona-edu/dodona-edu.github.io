@@ -31,7 +31,6 @@ De meeste judges stellen zelf geen geheugenlimiet in en gebruiken dus de standaa
 
 | Judge | Geheugenlimiet |
 | --- | --- |
-| Haskell | 512 MB |
 | Scheme | 512 MB |
 | R | 256 MB |
 | TESTed | 512 MB, behalve 750 MB voor Kotlin en 1000 MB voor Haskell |
