@@ -87,6 +87,7 @@ Elke tab biedt andere acties aan om de registratiestatus van de bijhorende gebru
 * `Op de wachtlijst`: alle cursusgebruikers waarvoor er nog een registratieverzoek openstaat dat wacht op afhandeling door een cursusbeheerder.
   Door te klikken op de knop `Toelaten` (een icoontje van een vinkje) keur je het registratieverzoek goed. Afkeuren doe je met de knop `Afwijzen` (een icoontje van een vuilnisbak).
   Met `Iedereen toelaten` en `Iedereen afwijzen` boven de tabel kan je alle openstaande verzoeken in één keer afhandelen.
+  Als je de lijst doorzocht of gefilterd hebt, handelen deze knoppen enkel de openstaande verzoeken af die de lijst toont.
   Deze tab is enkel zichtbaar als de cursus werkt met gemodereerde inschrijving.
 
 * `Uitgeschreven`: alle cursusgebruikers die ooit geregistreerd waren, maar die ondertussen uitgeschreven zijn.
