@@ -41,11 +41,11 @@ Vervolgens moet je aangeven welke elementen van de cursus je wil overnemen. De r
 
 ![De eerste twee stappen afgevinkt met hun antwoord eronder, en de opties voor welke elementen over te nemen van de gekozen cursus: oefeningen, deadlines, beheerders en standaardzichtbaarheid van reeksen](./course-new-copy-nl.png)
 
-::: warning Privé-oefeningen zijn nog niet toegelaten in de kopie
+::: warning Privé-oefeningen in de kopie
 
-Gebruikt de cursus die je kopieert privé-oefeningen, dan kan de kopie die oefeningen nog niet gebruiken: een cursus krijgt pas toegang tot de privé-oefeningen van een repository nadat die cursus toegevoegd is aan de lijst met toegelaten cursussen van die repository. Het kopiëren van een cursus doet dit niet automatisch, ook niet als de oorspronkelijke cursus wel toegelaten was. Op de cursuspagina van de kopie staat zo'n oefening daardoor zonder link, met een oranje waarschuwingsicoontje ernaast.
+Een cursus krijgt pas toegang tot de privé-oefeningen van een repository nadat die cursus toegevoegd is aan de lijst met toegelaten cursussen van die repository. Kopieer je een cursus met de oefeningen, dan voegt Dodona de kopie toe aan de toegelaten cursussen van elke repository met privé-oefeningen in die cursus waarvan jij beheerder bent. Hetzelfde gebeurt wanneer je een reeks naar een andere cursus kopieert.
 
-Ben je zelf beheerder van de repository waar de oefening vandaan komt, dan kan je op dat icoontje klikken om de cursus toe te voegen aan de toegelaten cursussen. Dat geeft in één keer toegang tot alle privé-oefeningen van die repository. Ben je dat niet, neem dan contact op met de beheerder van de repository, of verwijder de oefening uit de cursus. De beheerder kan de cursus ook zelf toevoegen via de `Toegelaten cursussen`-pagina van de repository, met de knop `Cursussen toevoegen`.
+Privé-oefeningen uit een repository waarvan je geen beheerder bent, zijn nog niet toegelaten in de kopie, ook niet als de oorspronkelijke cursus wel toegelaten was. Op de cursuspagina van de kopie staat zo'n oefening zonder link, met een oranje waarschuwingsicoontje ernaast. Neem contact op met de beheerder van de repository, of verwijder de oefening uit de cursus. De beheerder kan de cursus toevoegen via de `Toegelaten cursussen`-pagina van de repository, met de knop `Cursussen toevoegen`, of door op het oranje icoontje op de cursuspagina te klikken.
 
 :::
 
