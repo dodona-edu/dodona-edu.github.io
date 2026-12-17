@@ -108,18 +108,6 @@ Csharp is een judge die gebruikt kan worden voor oefeningen in C#.\
 **Aan de slag** [Voorbeelden](https://github.com/dodona-edu/example-exercises/tree/master/c%23) \
 **Gemaakt door:** [Team Dodona](mailto:team@dodona.be)
 
-### Haskell
-
-::: danger Opgepast
-We raden af om nieuwe oefeningen te maken voor deze judge.
-Gebruik in plaats daarvan [TESTed](/nl/guides/exercises/) voor nieuwe Haskell-oefeningen.
-:::
-
-Haskell is een judge die HUnit gebruikt om Haskell-oefeningen te testen. \
-**Programmeertalen:** Haskell\
-**Aan de slag** [Github repo](https://github.com/dodona-edu/judge-haskell), [voorbeelden](https://github.com/dodona-edu/example-exercises/tree/master/haskell) \
-**Gemaakt door:** [Team Dodona](mailto:team@dodona.be)
-
 ### Python
 
 ::: danger Opgepast
@@ -136,6 +124,17 @@ Het is een Python judge die eenvoudige input/output tests of meer geavanceerde d
 ## Verwijderde judges
 
 Onderstaande judges zijn verwijderd van Dodona. Oefeningen die deze judges gebruiken, kunnen niet meer geëvalueerd of geopend worden. We houden deze vermeldingen bij ter referentie, zodat je later nog kan achterhalen wat er met een judge gebeurd is, in plaats van er geen spoor meer van terug te vinden.
+
+### Haskell
+
+::: tip Alternatief
+Gebruik in plaats daarvan [TESTed](/nl/guides/exercises/) voor Haskell-oefeningen.
+:::
+
+**Verwijderd op:** 2026-12-17\
+**Programmeertalen:** Haskell\
+**Aan de slag** [Github repo](https://github.com/dodona-edu/judge-haskell) \
+**Gemaakt door:** [Team Dodona](mailto:team@dodona.be)
 
 ### Javascript
 

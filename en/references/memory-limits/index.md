@@ -31,7 +31,6 @@ Most judges do not set a memory limit and use the base default. These judges set
 
 | Judge | Memory limit |
 | --- | --- |
-| Haskell | 512 MB |
 | Scheme | 512 MB |
 | R | 256 MB |
 | TESTed | 512 MB, except 750 MB for Kotlin and 1000 MB for Haskell |
