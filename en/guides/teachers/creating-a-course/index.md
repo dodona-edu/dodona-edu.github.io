@@ -41,11 +41,11 @@ Next, you need to specify which elements of the course you want to copy. The ser
 
 ![The first two steps marked as done with their answers under them, and the options for which elements to copy from the chosen course: exercises, deadlines, administrators, and default series visibility](./course-new-copy-en.png)
 
-::: warning Private exercises are not allowed in the copy yet
+::: warning Private exercises in the copy
 
-If the course you copy uses private exercises, the copy cannot use them yet: a course only gets access to a repository's private exercises once that course is added to the repository's list of approved courses. Copying a course does not do this automatically, even if the original course already had access. On the copy's course page, such an exercise is therefore shown without a link, with an orange warning icon next to it.
+A course only gets access to a repository's private exercises once that course is added to the repository's list of approved courses. When you copy a course with its exercises, Dodona adds the copy to the approved courses of every repository with private exercises in it that you administer. The same happens when you copy a series into another course.
 
-If you administer the repository the exercise comes from, you can click this icon to add the course to the repository's approved courses. This grants access to every private exercise from that repository at once. If you don't administer the repository, contact its administrator, or remove the exercise from the course. The administrator can also add the course from the repository's `Approved courses` page, using the `Add courses` button.
+Private exercises from a repository you don't administer are not allowed in the copy yet, even if the original course had access. On the copy's course page, such an exercise is shown without a link, with an orange warning icon next to it. Contact the administrator of the repository, or remove the exercise from the course. The administrator can add the course from the repository's `Approved courses` page, using the `Add courses` button, or by clicking the orange icon on the course page.
 
 :::
 
