@@ -34,7 +34,7 @@ Als je het toetstype selecteert, verschijnt er een extra sectie `Toetsopties` op
 
 * `Beperk Dodona tot de inhoud van de toets`: eenmaal gestart kunnen studenten enkel deze toets bekijken en er oplossingen voor indienen. Al de rest van Dodona is onbeschikbaar tot ze hun toets afronden. Zonder deze optie behouden studenten tijdens de toets toegang tot de rest van Dodona (andere cursussen, eerdere oplossingen, …), en dat is zelden wat je wil voor een examen.
 
-* `Toetssessies automatisch stoppen`: wanneer de deadline bereikt is, worden alle toetssessies automatisch gestopt. Studenten hebben dan geen toegang meer tot de oefeningen en hun oplossingen. Deze optie vereist dat de reeks een deadline heeft. Sessies die zo gestopt worden, tonen `Systeem` als uitvoerder in de tijdslijn van de toets.
+* `Toetssessies automatisch stoppen`: wanneer de deadline bereikt is, worden alle toetssessies automatisch gestopt. Studenten hebben dan geen toegang meer tot de oefeningen en hun oplossingen. Deze optie vereist dat de reeks een deadline heeft. Sessies die zo gestopt worden, tonen `Systeem` als uitvoerder in de tijdslijn van de toets. Zodra de sessies gestopt zijn, schakelt deze instelling zichzelf uit, zodat een sessie die je na de deadline heropent open blijft.
 
 * `Verplicht Safe Exam Browser` (bèta): studenten kunnen de toets enkel in Safe Exam Browser afleggen, dat hun computer vergrendelt tijdens de toets. Zie [Safe Exam Browser](#safe-exam-browser) hieronder.
 
@@ -89,7 +89,7 @@ Een toetssessie kan op verschillende manieren eindigen:
 * De student rondt zelf de toets af met `Toets afronden`.
 * Jij stopt een individuele sessie met `Stop sessie` op het toetsoverzicht.
 * Jij stopt iedereen tegelijk. De knop `Stop sessies` boven de tabel op het toetsoverzicht stopt enkel de sessies die voldoen aan de huidige filters, waardoor je bijvoorbeeld één klasgroep kan stoppen door eerst op hun label te filteren. De knop `Toets stoppen` op de reeks zelf beëindigt alle lopende sessies, en studenten die nog niet gestart zijn, kunnen daarna niet meer starten.
-* Dodona stopt alle sessies automatisch op de deadline, als je `Toetssessies automatisch stoppen` hebt ingeschakeld.
+* Dodona stopt alle sessies automatisch op de deadline, als je `Toetssessies automatisch stoppen` hebt ingeschakeld. De instelling schakelt zichzelf daarna uit, en het statuspaneel toont `Automatisch stoppen` als `Uitgeschakeld`, zodat je na de deadline nog een sessie kan heropenen.
 
 Zodra elke sessie gestopt is, verandert de fase van de toets naar `Gestopt, klaar om vrij te geven`. Studenten kunnen de oefeningen en hun oplossingen op dat moment niet bekijken; de reeks toont hun een melding dat hun oplossingen opgeslagen zijn.
 

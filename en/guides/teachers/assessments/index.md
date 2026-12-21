@@ -34,7 +34,7 @@ When you select the assessment kind, an extra `Assessment options` section appea
 
 * `Restrict Dodona to assessment content`: once started, students can view and submit for this assessment only. Everything else in Dodona is unavailable until they finalize their assessment. Without this option, students keep access to the rest of Dodona (other courses, past solutions, …) during the assessment, which is rarely what you want for an exam.
 
-* `Automatically stop assessment sessions`: when the deadline is reached, all assessment sessions are automatically stopped. Students then no longer have access to the exercises and their submissions. This option requires the series to have a deadline. Sessions stopped this way show `System` as the actor in the assessment timeline.
+* `Automatically stop assessment sessions`: when the deadline is reached, all assessment sessions are automatically stopped. Students then no longer have access to the exercises and their submissions. This option requires the series to have a deadline. Sessions stopped this way show `System` as the actor in the assessment timeline. Once it has stopped the sessions, the setting turns itself off, so a session you reopen after the deadline stays open.
 
 * `Require Safe Exam Browser` (beta): students can only take the assessment in Safe Exam Browser, which locks down their computer during the assessment. See [Safe Exam Browser](#safe-exam-browser) below.
 
@@ -89,7 +89,7 @@ There are several ways an assessment session ends:
 * The student finalizes their own assessment with `Finalize assessment`.
 * You stop an individual session with `Stop session` on the assessment overview.
 * You stop everyone at once. The `Stop sessions` button above the table on the assessment overview stops only the sessions matching the current filters, which lets you, for example, stop one class group by filtering on their label first. The `Stop assessment` button on the series itself ends all ongoing sessions, and students who haven't started yet will no longer be able to start.
-* Dodona stops all sessions automatically at the deadline, if you enabled `Automatically stop assessment sessions`.
+* Dodona stops all sessions automatically at the deadline, if you enabled `Automatically stop assessment sessions`. The setting then turns itself off, and the status panel shows `Auto-stop` as `Disabled`, so you can still reopen a session after the deadline.
 
 Once every session is stopped, the assessment phase changes to `Stopped, awaiting publication`. Students cannot view the exercises or their submissions at this point; the series shows them a message that their answers have been saved.
 
