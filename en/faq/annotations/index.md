@@ -119,6 +119,8 @@ You can also save an existing comment by clicking `Save comment` in the comment 
 
 ![Save existing comment](./save-existing-comment-en.png)
 
+To look for a comment you wrote earlier, go to `Saved comments` in the sidebar menu and open the `Not saved yet` tab. It lists the comments you wrote in the courses you manage that are not saved yet. Click `Save comment` next to a comment to save it for reuse.
+
 Once you have saved one or more comments, you get a search field when writing new comments. Select the desired comment from the list to reuse it. You can still edit the comment before posting it.
 
 ![Reuse comment](./reuse-saved-comment-en.png)
@@ -134,6 +136,6 @@ To edit a saved comment, click on the saved comment icon on an annotation which 
 ![Saved comment icon on an annotation which reuses the comment](./saved-comment-icon-en.png)
 
 You can find an overview of all your saved comments for a certain exercise by clicking the link underneath the search field. Or by clicking on 'saved comments' in the sidebar menu.
-From here you can also edit or delete saved comments.
+From here you can also edit or delete saved comments. The `Not saved yet` tab lists the comments you wrote but haven't saved.
 ![Link to saved comments](./saved-comments-search-en.png)
-![Saved comments](./saved-comments-list-en.png)
+![Saved comments page with the tabs Saved and Not saved yet, and a table with three saved comments](./saved-comments-list-en.png)

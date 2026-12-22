@@ -116,6 +116,8 @@ Je kan ook een bestaande opmerking opslaan door op `Opmerking opslaan` te klikke
 
 ![Bestaande opmerking opslaan](./save-existing-comment-nl.png)
 
+Wil je een opmerking terugvinden die je eerder schreef, ga dan naar `Opgeslagen opmerkingen` in het zijbalkmenu en open de tab `Nog niet opgeslagen`. Daar staan de opmerkingen die je schreef in de cursussen die je beheert en die nog niet opgeslagen zijn. Klik op `Opmerking opslaan` naast een opmerking om ze op te slaan voor hergebruik.
+
 Eenmaal je een of meerdere opmerkingen hebt opgeslagen, krijg je een zoekveld te zien wanneer je een nieuwe opmerking schrijft. Selecteer de gewenste opmerking uit de lijst om deze te hergebruiken. Je kan de opmerking nog steeds bewerken voor je deze post.
 
 ![Opmerking hergebruiken](./reuse-saved-comment-nl.png)
@@ -133,7 +135,7 @@ Om een opgeslagen opmerking te bewerken, klik je op het icoon van de opgeslagen 
 ![Icoon van de opgeslagen opmerking bij een annotatie die de opmerking hergebruikt](./saved-comment-icon-nl.png)
 
 Je kunt een overzicht van al je opgeslagen opmerkingen voor een bepaalde oefening vinden door op de link onder het zoekveld te klikken. Of door op 'opgeslagen opmerkingen' in het zijbalkmenu te klikken.
-Vanaf hier kun je ook opgeslagen opmerkingen bewerken of verwijderen.
+Vanaf hier kun je ook opgeslagen opmerkingen bewerken of verwijderen. In de tab `Nog niet opgeslagen` staan de opmerkingen die je schreef maar nog niet opsloeg.
 
 ![Link naar opgeslagen opmerkingen](./saved-comments-search-nl.png)
-![Opgeslagen opmerkingen](./saved-comments-list-nl.png)
+![Pagina met opgeslagen opmerkingen, met de tabs Opgeslagen en Nog niet opgeslagen en een tabel met drie opgeslagen opmerkingen](./saved-comments-list-nl.png)
