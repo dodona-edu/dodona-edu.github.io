@@ -29,9 +29,9 @@ De beschrijving moet in Markdown geschreven zijn (`description.<taal>.md`): een 
 
 De velden die elk widgetbestand heeft, staan beschreven onder [widgetbestanden](/nl/references/exercise-description/widgets#widgetbestanden). Een vraag voegt de onderstaande velden toe.
 
-- **`points`** (getal, optioneel): het aantal punten dat de vraag waard is, minstens `0`, in stappen van `0.01`. Standaard is dit `1`. Enkel een automatisch beoordeelde vraag (meerkeuzevraag, volgordevraag en invultekst) gebruikt het. De automatisch beoordeelde vragen van één beschrijving zijn samen hoogstens `999.99` punten waard.
+- **`points`** (getal, optioneel): het aantal punten dat de vraag waard is, minstens `0`, in stappen van `0.01`. Standaard is dit `1`. Enkel een automatisch beoordeelde vraag (meerkeuzevraag, volgordevraag, invultekst en invultabel) gebruikt het. De automatisch beoordeelde vragen van één beschrijving zijn samen hoogstens `999.99` punten waard.
 - **`grading`** (object, verplicht bij automatisch beoordeelde vragen): de gegevens waarmee de vraag beoordeeld wordt, bijvoorbeeld de juiste opties. Die worden niet met de pagina meegestuurd. Na het indienen krijgt de student enkel het oordeel en de punten per vraag en, bij een meerkeuzevraag, de feedback bij de geselecteerde opties.
-- de velden van het type, zie [Open vraag](#open-vraag), [Meerkeuzevraag](#meerkeuzevraag), [Volgordevraag](#volgordevraag) en [Invultekst](#invultekst).
+- de velden van het type, zie [Open vraag](#open-vraag), [Meerkeuzevraag](#meerkeuzevraag), [Volgordevraag](#volgordevraag), [Invultekst](#invultekst) en [Invultabel](#invultabel).
 
 Teksten kunnen per taal opgegeven worden, zoals beschreven onder [teksten per taal](/nl/references/exercise-description/widgets#teksten-per-taal). In een oefening maakt een ontbrekende taal de oefening ongeldig; bij andere activiteiten wordt het enkel gemeld.
 
@@ -154,6 +154,78 @@ grading:
     pi: ["3,14", "3.14"]
 ```
 
+## Invultabel
+
+`type: fill-in-table`. Een student vult de open plekken in een tabel aan, bijvoorbeeld in een tracetabel of een waarheidstabel.
+
+- **`prompt`** (tekst, optioneel): de instructie boven de tabel. Zonder prompt benoemt de rij met kolomkoppen de vraag.
+- **`columns`** (lijst, verplicht, minstens 1): de kolomkoppen, telkens een getal of een tekst, die een tekst per taal kan zijn.
+- **`rows`** (lijst, verplicht, minstens 1): elke rij is een lijst met één cel per kolom. Een cel is een gegeven tekst of getal, of een open plek die je schrijft als `{ blank: id }`. Een gegeven tekst kan een tekst per taal zijn, en een lege gegeven cel schrijf je als `''`. De id van een open plek volgt hetzelfde patroon als widget-id's en komt maar in één cel voor.
+- **`grading.blanks`** (map, verplicht) en **`grading.case_sensitive`** (boolean, optioneel): precies zoals bij de [invultekst](#invultekst).
+
+De teksten in de tabel zijn platte tekst: Markdown en HTML worden niet omgezet, wiskundige formules worden wel opgemaakt. Er is geen woordenbank: elke open plek is een tekstveld.
+
+Dodona vergelijkt de antwoorden en geeft gedeeltelijke punten zoals bij de [invultekst](#invultekst). Stel `points` in op het aantal open plekken om elke juiste open plek één punt waard te maken.
+
+::: warning Zet True, False en waarden die op getallen lijken tussen aanhalingstekens
+De regels over aanhalingstekens bij aanvaarde antwoorden van de [invultekst](#invultekst) gelden hier ook, en ook voor gegeven cellen en kolomkoppen:
+
+- `True`, `False`, `yes`, `no`, `~` en datums zonder aanhalingstekens maken de oefening ongeldig. Dat geldt ook voor een lege cel tussen komma's (schrijf `''`) en voor een tekst die met `!` begint, zoals `!A`.
+- Dodona toont `012` als 10, `12:30` als 45000 en `3.10` als 3.1, zonder waarschuwing.
+- In een rij tussen vierkante haken telt `3,14` als twee cellen, 3 en 14.
+- Ook een tekst met vierkante haken of accolades, zoals `a[i]` of `$$x^{2}$$`, heeft aanhalingstekens nodig. Zet een formule met een backslash tussen enkele aanhalingstekens, zoals `'$$\neg A$$'`: tussen dubbele aanhalingstekens verandert YAML de backslash, vaak zonder waarschuwing.
+:::
+
+De id's van de open plekken staan in de broncode van de pagina, net als bij de [invultekst](#invultekst): een id zoals `i-is-2` verraadt het antwoord.
+
+Studenten zien een tabel met een tekstveld op elke open plek. Op een smal scherm kunnen ze een brede tabel opzij scrollen. Schermlezers benoemen elk veld met de kolomkop en het rijnummer, bijvoorbeeld "totaal, rij 2", dus geef elke kolom een kop. De vraag telt als beantwoord op dezelfde manier als een [invultekst](#invultekst).
+
+```yaml
+version: 1
+type: fill-in-table
+id: running-total
+points: 5
+prompt:
+  en: The total starts at 0. In each step, i is added to the total and then goes up by 1. Complete the table.
+  nl: Het totaal begint op 0. In elke stap wordt i bij het totaal opgeteld en daarna met 1 verhoogd. Vul de tabel aan.
+columns:
+  - { en: step, nl: stap }
+  - i
+  - { en: total, nl: totaal }
+rows:
+  - [1, 1, { blank: total-first }]
+  - [2, { blank: i-second }, { blank: total-second }]
+  - [3, { blank: i-third }, { blank: total-third }]
+grading:
+  blanks:
+    total-first: 1
+    i-second: 2
+    total-second: 3
+    i-third: 3
+    total-third: 6
+```
+
+Zet in een waarheidstabel de gegeven cellen en de aanvaarde antwoorden tussen aanhalingstekens:
+
+```yaml
+version: 1
+type: fill-in-table
+id: truth-table
+points: 4
+columns: [A, B, A and B]
+rows:
+  - ["True", "True", { blank: both }]
+  - ["True", "False", { blank: only-a }]
+  - ["False", "True", { blank: only-b }]
+  - ["False", "False", { blank: neither }]
+grading:
+  blanks:
+    both: "True"
+    only-a: "False"
+    only-b: "False"
+    neither: "False"
+```
+
 ## Een oplossing beoordelen
 
 Elke oplossing bevat de antwoorden op alle vragen van de pagina. Haar status is de eerste regel die van toepassing is:
@@ -170,7 +242,7 @@ De score is de som van de scores die elke automatisch beoordeelde vraag toekent.
 ::: warning Hertesten beoordeelt elk antwoord opnieuw
 Wanneer je een oplossing hertest, wordt elk bewaard antwoord opnieuw beoordeeld aan de hand van de huidige widgetbestanden. De antwoorden zelf worden nooit herschreven.
 
-- Een vraag die na het indienen toegevoegd is, telt als onbeantwoord, waardoor de oplossing `Onvolledig` wordt. Hetzelfde geldt voor een antwoord dat niet meer bij zijn vraag past, bijvoorbeeld een antwoord dat een optie selecteert die je verwijderd hebt, of een volgorde van voor je een item toevoegde. Een open plek die je aan een invultekst toevoegt, telt als leeg, waardoor een antwoord dat `Correct` was `Fout` wordt, met gedeeltelijke punten.
+- Een vraag die na het indienen toegevoegd is, telt als onbeantwoord, waardoor de oplossing `Onvolledig` wordt. Hetzelfde geldt voor een antwoord dat niet meer bij zijn vraag past, bijvoorbeeld een antwoord dat een optie selecteert die je verwijderd hebt, of een volgorde van voor je een item toevoegde. Een open plek die je aan een invultekst of invultabel toevoegt, telt als leeg, waardoor een antwoord dat `Correct` was `Fout` wordt, met gedeeltelijke punten.
 - Een vraag die verwijderd is valt weg uit het resultaat.
 
 Een foute aanpassing gevolgd door hertesten verandert dus de resultaten. Draai de commit terug en hertest opnieuw om ze te herstellen.
@@ -187,6 +259,7 @@ Een oefening krijgt ook deze controles, per taal van de beschrijving:
 - een id in `grading.correct` of een sleutel van `grading.feedback` die geen optie is, of twee opties met dezelfde id;
 - bij een volgordevraag: `grading.order` noemt een item dat niet bestaat, vermeldt niet elk item of vermeldt een item meer dan eens; twee items hebben dezelfde id; in de `text` van een item ontbreekt een taal van de beschrijving;
 - bij een invultekst: de tekst heeft geen open plekken, of een open plek komt er meer dan eens in voor; de teksten van de talen bevatten niet dezelfde open plekken; een open plek heeft geen aanvaarde antwoorden in `grading.blanks`, of `grading.blanks` heeft antwoorden voor een open plek die niet bestaat; de woordenbank van een taal bevat geen enkel aanvaard antwoord van een open plek; in een tekst, woordenbank of map van antwoorden ontbreekt een taal van de beschrijving;
+- bij een invultabel: de tabel heeft geen open plekken; dezelfde open plek staat in meer dan één cel; een rij heeft een ander aantal cellen dan er kolommen zijn; een open plek heeft geen aanvaarde antwoorden in `grading.blanks`, of `grading.blanks` heeft antwoorden voor een open plek die niet bestaat; in een kolomkop, cel of map van antwoorden ontbreekt een taal van de beschrijving;
 - automatisch beoordeelde vragen op één beschrijving die samen meer dan `999.99` punten waard zijn.
 
 ## Voorbeeld

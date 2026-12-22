@@ -29,9 +29,9 @@ The description must be written in Markdown (`description.<lang>.md`): an HTML d
 
 The fields every widget file has are described under [widget files](/en/references/exercise-description/widgets#widget-files). A question adds the fields below.
 
-- **`points`** (number, optional): the points the question is worth, at least `0`, in steps of `0.01`. The default is `1`. Only a question that is graded automatically (multiple choice, ordering and fill-in text) uses it. The graded questions of one description are worth at most `999.99` points together.
+- **`points`** (number, optional): the points the question is worth, at least `0`, in steps of `0.01`. The default is `1`. Only a question that is graded automatically (multiple choice, ordering, fill-in text and fill-in table) uses it. The graded questions of one description are worth at most `999.99` points together.
 - **`grading`** (object, required for automatically graded questions): the data used to grade the question, for example the correct options. It is not sent with the page. After a hand-in, the student receives only the verdict and the points of each question and, for multiple choice, the feedback of the options they selected.
-- the fields of the type, see [Open question](#open-question), [Multiple choice](#multiple-choice), [Ordering](#ordering) and [Fill-in text](#fill-in-text).
+- the fields of the type, see [Open question](#open-question), [Multiple choice](#multiple-choice), [Ordering](#ordering), [Fill-in text](#fill-in-text) and [Fill-in table](#fill-in-table).
 
 Texts can be given per language, as described under [texts per language](/en/references/exercise-description/widgets#texts-per-language). In an exercise a missing language makes the exercise not valid; on other activities it is only reported.
 
@@ -154,6 +154,78 @@ grading:
     pi: ["3,14", "3.14"]
 ```
 
+## Fill-in table
+
+`type: fill-in-table`. A student completes the blank cells of a table, for example a trace table or a truth table.
+
+- **`prompt`** (text, optional): the instruction above the table. Without a prompt, the header row names the question.
+- **`columns`** (list, required, at least 1): the column headers, each a number or a text, which can be a text per language.
+- **`rows`** (list, required, at least 1): each row is a list with one cell per column. A cell is a given text or number, or a blank written as `{ blank: id }`. A given text can be a text per language, and an empty given cell is written as `''`. A blank id follows the same pattern as widget ids and occurs in only one cell.
+- **`grading.blanks`** (map, required) and **`grading.case_sensitive`** (boolean, optional): exactly as for the [fill-in text](#fill-in-text).
+
+Texts in the table are plain text: Markdown and HTML are shown as typed, math is formatted. There is no word bank: every blank is a text field.
+
+Answers are matched and partial points are given as for the [fill-in text](#fill-in-text). Set `points` to the number of blanks to make each right blank worth one point.
+
+::: warning Quote True, False and values that look like numbers
+The quoting rules for accepted answers of the [fill-in text](#fill-in-text) also apply here, and to given cells and column headers as well:
+
+- `True`, `False`, `yes`, `no`, `~` and dates without quotes make the exercise not valid. So does an empty cell between commas (write `''`), and a text that starts with `!`, such as `!A`.
+- `012` is shown as 10, `12:30` as 45000 and `3.10` as 3.1, without a warning.
+- `3,14` in a row between brackets is two cells, 3 and 14.
+- A text with square brackets or braces, such as `a[i]` or `$$x^{2}$$`, needs quotes as well. Use single quotes around a formula with a backslash, such as `'$$\neg A$$'`: between double quotes, YAML changes the backslash, often without a warning.
+:::
+
+Blank ids are part of the page source, as in the [fill-in text](#fill-in-text): an id such as `i-is-2` gives the answer away.
+
+Students see a table with a text field in each blank cell. On a narrow screen, a wide table scrolls sideways. Screen readers name each field by its column header and row number, for example "total, row 2", so give every column a header. The question counts as answered in the same way as a [fill-in text](#fill-in-text).
+
+```yaml
+version: 1
+type: fill-in-table
+id: running-total
+points: 5
+prompt:
+  en: The total starts at 0. In each step, i is added to the total and then goes up by 1. Complete the table.
+  nl: Het totaal begint op 0. In elke stap wordt i bij het totaal opgeteld en daarna met 1 verhoogd. Vul de tabel aan.
+columns:
+  - { en: step, nl: stap }
+  - i
+  - { en: total, nl: totaal }
+rows:
+  - [1, 1, { blank: total-first }]
+  - [2, { blank: i-second }, { blank: total-second }]
+  - [3, { blank: i-third }, { blank: total-third }]
+grading:
+  blanks:
+    total-first: 1
+    i-second: 2
+    total-second: 3
+    i-third: 3
+    total-third: 6
+```
+
+In a truth table, quote the given cells and the accepted answers:
+
+```yaml
+version: 1
+type: fill-in-table
+id: truth-table
+points: 4
+columns: [A, B, A and B]
+rows:
+  - ["True", "True", { blank: both }]
+  - ["True", "False", { blank: only-a }]
+  - ["False", "True", { blank: only-b }]
+  - ["False", "False", { blank: neither }]
+grading:
+  blanks:
+    both: "True"
+    only-a: "False"
+    only-b: "False"
+    neither: "False"
+```
+
 ## Grading a hand-in
 
 Every hand-in contains the answers to all questions of the page. Its status is the first rule that matches:
@@ -170,7 +242,7 @@ The score is the sum of the scores awarded by each automatically graded question
 ::: warning A retest grades every answer again
 When a hand-in is retested, every stored answer is graded again against the current widget files. The answers themselves are never rewritten.
 
-- A question that was added since the hand-in counts as unanswered, so the hand-in becomes `Incomplete`. The same goes for an answer that no longer fits its question, for example one that selects an option you removed, or an order from before you added an item. A blank you add to a fill-in text counts as empty, so an answer that was `Correct` becomes `Wrong` with partial points.
+- A question that was added since the hand-in counts as unanswered, so the hand-in becomes `Incomplete`. The same goes for an answer that no longer fits its question, for example one that selects an option you removed, or an order from before you added an item. A blank you add to a fill-in text or a fill-in table counts as empty, so an answer that was `Correct` becomes `Wrong` with partial points.
 - A question that was removed drops out of the result.
 
 A wrong edit followed by a retest therefore changes grades. Reverting the commit and retesting again restores them.
@@ -187,6 +259,7 @@ An exercise also gets these checks, per description language:
 - an id in `grading.correct` or a key of `grading.feedback` that names no option, or two options with the same id;
 - in an ordering question: `grading.order` names an item that does not exist, does not list every item or lists an item more than once; two items have the same id; an item `text` lacks a language of the description;
 - in a fill-in text: the text has no blanks, or a blank occurs more than once in it; the texts of the languages do not hold the same blanks; a blank has no accepted answers in `grading.blanks`, or `grading.blanks` has answers for a blank that does not exist; the word bank of a language holds none of the accepted answers of a blank; a text, word bank or answer map lacks a language of the description;
+- in a fill-in table: the table has no blank cells; the same blank is in more than one cell; a row has a different number of cells than there are columns; a blank has no accepted answers in `grading.blanks`, or `grading.blanks` has answers for a blank that does not exist; a column header, cell or answer map lacks a language of the description;
 - graded questions on one description that are worth more than `999.99` points together.
 
 ## Example
