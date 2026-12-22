@@ -29,15 +29,17 @@ De beschrijving moet in Markdown geschreven zijn (`description.<taal>.md`): een 
 
 De velden die elk widgetbestand heeft, staan beschreven onder [widgetbestanden](/nl/references/exercise-description/widgets#widgetbestanden). Een vraag voegt de onderstaande velden toe.
 
-- **`points`** (getal, optioneel): het aantal punten dat de vraag waard is, minstens `0`, in stappen van `0.01`. Standaard is dit `1`. Enkel een automatisch beoordeelde vraag (meerkeuzevraag, volgordevraag, invultekst en invultabel) gebruikt het. De automatisch beoordeelde vragen van één beschrijving zijn samen hoogstens `999.99` punten waard.
-- **`grading`** (object, verplicht bij automatisch beoordeelde vragen): de gegevens waarmee de vraag beoordeeld wordt, bijvoorbeeld de juiste opties. Die worden niet met de pagina meegestuurd. Na het indienen krijgt de student enkel het oordeel en de punten per vraag en, bij een meerkeuzevraag, de feedback bij de geselecteerde opties.
-- de velden van het type, zie [Open vraag](#open-vraag), [Meerkeuzevraag](#meerkeuzevraag), [Volgordevraag](#volgordevraag), [Invultekst](#invultekst) en [Invultabel](#invultabel).
+- **`points`** (getal, optioneel): het aantal punten dat de vraag waard is, minstens `0`, in stappen van `0.01`. Standaard is dit `1`. Enkel een automatisch beoordeelde vraag (meerkeuzevraag, volgordevraag, invultekst, invultabel en Parsons-probleem) gebruikt het. De automatisch beoordeelde vragen van één beschrijving zijn samen hoogstens `999.99` punten waard.
+- **`grading`** (object, verplicht bij automatisch beoordeelde vragen): de gegevens waarmee de vraag beoordeeld wordt, bijvoorbeeld de juiste opties. Die worden niet met de pagina meegestuurd, behalve de code van de blokken van een [Parsons-probleem](#parsons-probleem). Na het indienen krijgt de student enkel het oordeel en de punten per vraag en, bij een meerkeuzevraag, de feedback bij de geselecteerde opties.
+- de velden van het type, zie [Open vraag](#open-vraag), [Meerkeuzevraag](#meerkeuzevraag), [Volgordevraag](#volgordevraag), [Invultekst](#invultekst), [Invultabel](#invultabel) en [Parsons-probleem](#parsons-probleem).
 
 Teksten kunnen per taal opgegeven worden, zoals beschreven onder [teksten per taal](/nl/references/exercise-description/widgets#teksten-per-taal). In een oefening maakt een ontbrekende taal de oefening ongeldig; bij andere activiteiten wordt het enkel gemeld.
 
 ### Id's moeten stabiel blijven
 
 Hernoem geen widget-id, optie-id, item-id of id van een open plek nadat studenten hebben ingediend. De antwoorden blijven bewaard zoals ze ingediend zijn. Bij de volgende hertest telt een vraag met een gewijzigde id als onbeantwoord. Dat geldt ook voor een antwoord dat een hernoemde optie selecteerde of een hernoemd item of een hernoemde open plek bevat. De oplossing wordt dan `Onvolledig` (zie [Vragen aanpassen nadat studenten hebben ingediend](#vragen-aanpassen-nadat-studenten-hebben-ingediend)).
+
+De blokken van een [Parsons-probleem](#parsons-probleem) hebben geen id's, maar als je de code van een blok aanpast of een blok verwijdert, tellen eerdere antwoorden die dat blok gebruikten bij de volgende hertest als onbeantwoord. Als je de volgorde of de inspringing van de oplossing wijzigt, of een blok toevoegt, blijven ze beantwoord en worden ze opnieuw beoordeeld.
 
 ::: warning De antwoordsleutel van een openbare repository is openbaar
 De `grading`-sectie is voor studenten verborgen in Dodona, maar ze maakt deel uit van je repository. Als de repository openbaar is, kan iedereen de juiste antwoorden op GitHub lezen.
@@ -226,6 +228,84 @@ grading:
     neither: "False"
 ```
 
+## Parsons-probleem
+
+`type: parsons`. Een student bouwt een programma uit blokken code door ze in de juiste volgorde te zetten en te laten inspringen. Dit is ook bekend als een Parsons-puzzel.
+
+- **`prompt`** (tekst, verplicht): de vraag.
+- **`language`** (verplicht): de programmeertaal van de code, bijvoorbeeld `python`, gebruikt om de code te kleuren. Het is gewone tekst, dezelfde voor alle talen van de pagina. Kent Dodona de taal niet, dan wordt de code zonder kleuren getoond. De validatie meldt dit niet.
+- **`grading.solution`** (verplicht): het volledige programma, in de juiste volgorde en met de juiste inspringing, als een YAML-blok met `|`.
+- **`grading.distractors`** (optioneel): extra blokken die niet in het programma thuishoren (afleiders), op dezelfde manier geschreven. Hun inspringing wordt genegeerd, maar laat de eerste regel niet verder inspringen dan een latere: dan is het bestand geen geldige YAML.
+
+Er is geen veld `shuffle`, en je geeft de blokken geen id's.
+
+Dodona splitst elk van de twee velden van `grading` apart in blokken:
+
+- Zonder regel `---` is elke niet-lege regel een blok, ook een commentaarregel.
+- Met een of meer regels `---` scheiden die regels de blokken, zodat een blok meerdere regels kan bevatten. Zo'n blok verplaats je als geheel, en de regels behouden hun inspringing tegenover elkaar. Je hebt dan in dat veld tussen elke twee blokken een `---` nodig.
+
+Eén niveau inspringen is vier spaties, ook bij een taal die er gewoonlijk twee gebruikt; een tab telt als vier spaties. Er zijn hoogstens 20 niveaus.
+
+::: warning Laat de scheidingsregels inspringen
+Laat een regel `---` even ver inspringen als de code errond. Aan het begin van de regel sluit `---` het YAML-document af, en Dodona negeert dan de rest van het bestand, vaak zonder waarschuwing.
+:::
+
+De beoordeling is alles of niets: het programma van de student verdient de `points` van de vraag enkel met dezelfde blokken in dezelfde volgorde en met dezelfde inspringing als in `grading.solution`, anders is de score 0. De student krijgt nooit te zien welke regel fout is.
+
+- Er is maar één juiste volgorde. Kunnen twee regels van plaats wisselen zonder dat het programma verandert, zet ze dan samen in één blok: een student die ze omwisselt, krijgt geen punten.
+- Twee blokken met dezelfde code zijn onderling verwisselbaar.
+- De beoordeling vergelijkt volledige blokken: twee afleiders van één regel die samen gelijk zijn aan een blok van twee regels, tellen niet als dat blok. Gebruik de regels van een blok met meerdere regels dus niet als aparte afleiders.
+
+Anders dan bij de andere types wordt de code van alle blokken, ook die van de afleiders, met de pagina meegestuurd. De volgorde en de inspringing worden niet meegestuurd, en ook niet welke blokken afleiders zijn.
+
+Studenten zien twee lijsten, `Blokken` en `Jouw programma`. Dodona toont de blokken zonder inspringing, in een volgorde die het berekent zoals bij een [volgordevraag](#volgordevraag), dezelfde voor elke student en elke taal. Met een knop voegen ze een blok toe aan het einde van het programma. Daar heeft elk blok knoppen om het omhoog of omlaag te verplaatsen, het minder of meer te laten inspringen en het te verwijderen. Met het toetsenbord werkt het zo:
+
+- Met `Tab` gaan ze naar een blok.
+- `Enter` of `Spatie` op een blok bij `Blokken` voegt het toe aan het programma en pakt het op. Op een blok dat al in het programma staat, pakt de toets het enkel op.
+- Daarna verplaatsen de pijltjes omhoog en omlaag het blok, en wijzigen links en rechts de inspringing. `Delete` of `Backspace` zet het terug bij de blokken, en `Enter`, `Spatie` of `Escape` zet het neer.
+
+Schermlezers kondigen elke wijziging aan. De vraag telt als onbeantwoord zolang het programma leeg is.
+
+```yaml
+version: 1
+type: parsons
+id: countdown
+prompt:
+  en: Build a program that prints 3, 2, 1 and then Liftoff!
+  nl: Bouw een programma dat 3, 2, 1 en daarna Liftoff! uitschrijft.
+language: python
+grading:
+  solution: |
+    n = 3
+    while n > 0:
+        print(n)
+        n = n - 1
+    print("Liftoff!")
+  distractors: |
+    n = n + 1
+    while n < 0:
+```
+
+Een blok van meerdere regels, hier de inhoud van een functie:
+
+```yaml
+version: 1
+type: parsons
+id: average
+prompt:
+  en: Build a program that prints the average of 3, 4 and 5.
+  nl: Bouw een programma dat het gemiddelde van 3, 4 en 5 uitschrijft.
+language: python
+grading:
+  solution: |
+    def average(numbers):
+    ---
+        total = sum(numbers)
+        return total / len(numbers)
+    ---
+    print(average([3, 4, 5]))
+```
+
 ## Een oplossing beoordelen
 
 Elke oplossing bevat de antwoorden op alle vragen van de pagina. Haar status is de eerste regel die van toepassing is:
@@ -242,7 +322,7 @@ De score is de som van de scores die elke automatisch beoordeelde vraag toekent.
 ::: warning Hertesten beoordeelt elk antwoord opnieuw
 Wanneer je een oplossing hertest, wordt elk bewaard antwoord opnieuw beoordeeld aan de hand van de huidige widgetbestanden. De antwoorden zelf worden nooit herschreven.
 
-- Een vraag die na het indienen toegevoegd is, telt als onbeantwoord, waardoor de oplossing `Onvolledig` wordt. Hetzelfde geldt voor een antwoord dat niet meer bij zijn vraag past, bijvoorbeeld een antwoord dat een optie selecteert die je verwijderd hebt, of een volgorde van voor je een item toevoegde. Een open plek die je aan een invultekst of invultabel toevoegt, telt als leeg, waardoor een antwoord dat `Correct` was `Fout` wordt, met gedeeltelijke punten.
+- Een vraag die na het indienen toegevoegd is, telt als onbeantwoord, waardoor de oplossing `Onvolledig` wordt. Hetzelfde geldt voor een antwoord dat niet meer bij zijn vraag past, bijvoorbeeld een antwoord dat een optie selecteert die je verwijderd hebt, een volgorde van voor je een item toevoegde, of een Parsons-programma met een blok dat je aangepast of verwijderd hebt. Een open plek die je aan een invultekst of invultabel toevoegt, telt als leeg, waardoor een antwoord dat `Correct` was `Fout` wordt, met gedeeltelijke punten.
 - Een vraag die verwijderd is valt weg uit het resultaat.
 
 Een foute aanpassing gevolgd door hertesten verandert dus de resultaten. Draai de commit terug en hertest opnieuw om ze te herstellen.
@@ -260,6 +340,7 @@ Een oefening krijgt ook deze controles, per taal van de beschrijving:
 - bij een volgordevraag: `grading.order` noemt een item dat niet bestaat, vermeldt niet elk item of vermeldt een item meer dan eens; twee items hebben dezelfde id; in de `text` van een item ontbreekt een taal van de beschrijving;
 - bij een invultekst: de tekst heeft geen open plekken, of een open plek komt er meer dan eens in voor; de teksten van de talen bevatten niet dezelfde open plekken; een open plek heeft geen aanvaarde antwoorden in `grading.blanks`, of `grading.blanks` heeft antwoorden voor een open plek die niet bestaat; de woordenbank van een taal bevat geen enkel aanvaard antwoord van een open plek; in een tekst, woordenbank of map van antwoorden ontbreekt een taal van de beschrijving;
 - bij een invultabel: de tabel heeft geen open plekken; dezelfde open plek staat in meer dan één cel; een rij heeft een ander aantal cellen dan er kolommen zijn; een open plek heeft geen aanvaarde antwoorden in `grading.blanks`, of `grading.blanks` heeft antwoorden voor een open plek die niet bestaat; in een kolomkop, cel of map van antwoorden ontbreekt een taal van de beschrijving;
+- bij een Parsons-probleem: `grading.solution` heeft minder dan twee blokken; de inspringing van een blok is geen veelvoud van vier spaties; een blok springt meer dan 20 niveaus in;
 - automatisch beoordeelde vragen op één beschrijving die samen meer dan `999.99` punten waard zijn.
 
 ## Voorbeeld
