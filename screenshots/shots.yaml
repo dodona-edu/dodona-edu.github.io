@@ -779,14 +779,15 @@ shots:
   - id: saved-comments-list
     page: faq/annotations
     file: saved-comments-list
-    url: http://dodona.localhost:3000/{locale}/saved_annotations?course_id=29&exercise_id=576967365
+    url: http://dodona.localhost:3000/{locale}/saved_annotations?course_id=11
     user: 1 # zeus
-    state: [faq-annotated-submission, faq-annotations-content]
+    state: [course11-naming, faq-saved-comments-list]
     crop:
       selector: '.card:has(d-saved-annotation-list)'
     must_show:
-      - filter chips (course/exercise)
-      - rows "Python 2 print" and "Loop required" with usage counts
+      - the tabs "Saved" and "Not saved yet", each with a count
+      - filter chip (course)
+      - rows "Loop required", "Python 2 print" and "Clear name" with usage counts
       - Course and Exercise columns
 
   - id: course-questions-page
