@@ -52,9 +52,10 @@ This determines whether users can see the exercise series. The following values 
 
 * `Visible for everyone`: All users see the exercise series on the course page.
 
-* `Only visible via secret link`: Only course administrators see the exercise series on the course page.
-  There is a clear message indicating that other users cannot see the exercise series.
-  You can give users access to this series by sending them the specific [secret link](#secret-link) of this series.
+* `Only visible via secret link`: Students only see the exercise series on the course page after they have opened its [secret link](#secret-link).
+  Course administrators always see the series, with a clear message about its visibility.
+  You can give students access to this series by sending them its secret link.
+  A dashed border and a crossed-out eye next to the name mark the series as hidden, both for you and for the students who have access.
 
 * `Hidden for students`: Only course administrators see the exercise series on the course page.
   There is a clear message indicating that other users cannot see the exercise series there.
@@ -62,7 +63,7 @@ This determines whether users can see the exercise series. The following values 
 * `Visible for students after start time`: The exercise series is not visible to students until the start time you specify.
   You can set the start time in the same way as the deadline.
 
-![Three series cards on the course page, each showing its blue visibility banner: hidden for students, only visible via secret link, and visible after a start time](./series-visibility-messages-en.png)
+![Three series cards on the course page, each showing its blue visibility banner: visible after a start time, hidden for students, and only visible via secret link with a dashed border](./series-visibility-messages-en.png)
 
 ## Secret link
 
@@ -70,6 +71,7 @@ When creating a series that is only visible via secret link, a secret link is au
 Without this link, users cannot see this exercise series.
 
 A student who opened the secret link once keeps access to the series afterwards, also in a later session or on another device, without needing the link again.
+The series is then also listed on the course page for that student, and counts towards their progress in the course.
 Students who never opened the link cannot open the series or its learning activities, and cannot submit solutions in it, even with a direct link to one of its activities.
 
 You can find the secret link for an exercise series at the bottom of the edit page for that series.

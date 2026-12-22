@@ -47,20 +47,21 @@ Dit bepaalt of gebruikers de oefeningenreeks kunnen zien. Voor deze eigenschap k
 
 * `Zichtbaar voor iedereen`: alle gebruikers zien de oefeningenreeks op de cursuspagina.
 
-* `Enkel zichtbaar via de geheime link`: alleen cursusbeheerders zien de oefeningenreeks op de cursuspagina. Er staat een duidelijke mededeling bij om hen er op te wijzen dat andere gebruikers de oefeningenreeks niet kunnen zien. Je kan gebruikers toegang geven tot deze reeks door hun de specifieke [geheime link](#geheime-link) van deze reeks door te sturen.
+* `Enkel zichtbaar via de geheime link`: studenten zien de oefeningenreeks pas op de cursuspagina nadat ze de [geheime link](#geheime-link) van de reeks geopend hebben. Cursusbeheerders zien de reeks altijd, met een duidelijke mededeling over de zichtbaarheid. Je kan studenten toegang geven tot deze reeks door hun de geheime link door te sturen. Een stippellijn rond de reeks en een doorstreept oog naast de naam geven aan dat de reeks verborgen is, zowel voor jou als voor de studenten die toegang hebben.
 
 * `Verborgen voor studenten`: alleen cursusbeheerders zien de oefeningenreeks op de cursuspagina. Er staat een duidelijke mededeling bij om hen er op te wijzen dat andere gebruikers de oefeningenreeks daar niet kunnen zien.
 
 * `Zichtbaar voor studenten na starttijd`: de reeks is niet zichtbaar voor studenten tot na de starttijd die je specifieert.
   Je kan de starttijd instellen op dezelfde manier als de deadline.
 
-![Drie reekskaarten op de cursuspagina, elk met hun blauwe zichtbaarheidsmelding: verborgen voor studenten, enkel zichtbaar via geheime link, en zichtbaar na een starttijd](./series-visibility-messages-nl.png)
+![Drie reekskaarten op de cursuspagina, elk met hun blauwe zichtbaarheidsmelding: zichtbaar na een starttijd, verborgen voor studenten, en enkel zichtbaar via geheime link met een stippellijn errond](./series-visibility-messages-nl.png)
 
 ## Geheime link
 
 Bij het aanmaken van een oefeningenreeks die enkel zichtbaar is via de geheime link wordt automatisch een geheime link gegenereerd om toegang te geven tot deze reeks. Zonder deze link kunnen gebruikers deze oefeningenreeks niet zien.
 
 Een student die de geheime link één keer geopend heeft, houdt daarna toegang tot de reeks, ook in een latere sessie of op een ander toestel, zonder de link opnieuw nodig te hebben.
+De reeks staat voor die student dan ook op de cursuspagina en telt mee voor de voortgang in de cursus.
 Studenten die de link nooit geopend hebben, kunnen de reeks en haar leeractiviteiten niet openen en er geen oplossingen in indienen, ook niet met een rechtstreekse link naar een van haar leeractiviteiten.
 
 De geheime link voor een oefeningenreeks kan je onderaan de bewerk-pagina voor die reeks vinden.

@@ -282,9 +282,6 @@ shots:
     page: guides/teachers/series-settings
     file: series-visibility-messages
     url: /{locale}/courses/11/
-    locales: [en]
-    # NL counterpart is a kept 2026-06-11 capture (series-visibility-messages-nl.png),
-    # not produced by this pipeline.
     viewport: { width: 1600, height: 2400 }
     state: [course11-naming, series-visibility]
     crop:
@@ -292,6 +289,7 @@ shots:
       pad: 0
     must_show:
       - all three visibility banners (hidden / secret link / timed)
+      - dashed border and eye-off icon on the series with the secret link
       - "\"Make visible for students.\" links"
 
   # ---------------- series-export-and-retest ----------------
