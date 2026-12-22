@@ -2535,3 +2535,40 @@ shots:
       - '"This activity is a draft" callout with its "Publish" button (nl: "Deze activiteit is een concept", "Publiceren")'
       - page header and description of the Minimum exercise
       - hand-in card showing Correct in-place feedback
+
+---
+# Exercise-description reference: the flashcard widget, front and back.
+#
+# State scenario: flashcard (throwaway reading activity 1000021001 with a flashcard
+# directive; the card text is localised, the description language follows the page locale).
+
+defaults:
+  user: 1
+
+shots:
+  - id: FLASHCARD-FRONT
+    page: references/exercise-description
+    file: flashcard-front
+    url: /{locale}/activities/1000021001/
+    state: [flashcard]
+    viewport: { width: 600, height: 900 }
+    hook: hooks/flashcard.mjs
+    crop:
+      selector: '[data-shot="flashcard"]'
+    must_show:
+      - the question text on the front
+      - the turn button ("Show the back" / "Toon de achterkant")
+      - light theme
+
+  - id: FLASHCARD-BACK
+    page: references/exercise-description
+    file: flashcard-back
+    url: /{locale}/activities/1000021001/
+    state: [flashcard]
+    viewport: { width: 600, height: 900 }
+    hook: hooks/flashcard.mjs
+    crop:
+      selector: '[data-shot="flashcard"]'
+    must_show:
+      - the answer text on the back (Brussels / Brussel)
+      - the turn button back to the front

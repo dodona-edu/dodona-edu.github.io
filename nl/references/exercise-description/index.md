@@ -412,3 +412,12 @@ Merk op dat je standaard geen Markdown kan gebruiken binnenin html tags. Indien 
     Peek a **boo**!
 </details>
 ```
+
+## Widgets
+
+::: warning Preview
+Widgets zijn een preview: ze zijn nog in ontwikkeling en nog niet
+beschikbaar om in cursussen te gebruiken. Wat deze pagina beschrijft, kan nog veranderen.
+:::
+
+In een Markdown-beschrijving kan je widgets, zoals een flashcard, plaatsen met een `::widget`-directive. De widget zelf definieer je in een apart YAML-bestand. Zie [Widgets](/nl/references/exercise-description/widgets) voor de directive, de widgetbestanden en de flashcard.
