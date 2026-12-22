@@ -71,6 +71,8 @@ Als de judge binnen een testgeval rapporteert over individuele testen, dan worde
 
 -   Een tekstuele vergelijking tussen een verwachte waarde en een waarde die gegenereerd werd aan de hand van de oplossing. Als minstens één van beide waarden uit meerdere regels bestaat, dan worden de overeenkomstige regels tegenover elkaar uitgelijnd. Identieke overeenkomstige regels worden weergegeven met een transparante achtergrondkleur. Als overeenkomstige regels van elkaar verschillen dan worden ze weergegeven met een lichtgekleurde achtergrondkleur (groen voor de verwachte waarde en rood voor de gegenereerde waarde). Individuele karakters die verschillen binnen overeenkomstige regels worden weergegeven met een donkerder achtergrondkleur (groen voor de verwachte waarde en rood voor de gegenereerde waarde).
 
+    Als beide waarden enkel verschillen in witruimte, zoals spaties, tabs of regeleindes, dan staat boven de vergelijking de melding `Enkel de witruimte verschilt.` met uitleg over het verschil. De vergelijking toont de witruimte die verschilt dan als een symbool, bijvoorbeeld een punt voor een spatie, een pijl voor een tab en een enterpijl voor een regeleinde. Een veelvoorkomend voorbeeld is een spatie op het einde van een regel die niet in de verwachte uitvoer staat.
+
 -   Algemene feedback over de uitgevoerde test. Voor deze feedback heeft de judge alle vrijheid wat betreft de vormgeving, waardoor hij zowel tekstuele als grafische feedback kan aanleveren.
 
     ![Foute test met een verschil en een door de judge getekende afbeelding eronder](./visual-feedback-nl.png)
