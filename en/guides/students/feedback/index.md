@@ -73,6 +73,8 @@ If the judge reports on individual tests within a test case, they are listed bel
 
 -   A textual comparison between an expected value and a value generated based on the solution. If at least one of the values consists of multiple lines, the corresponding lines are aligned opposite each other. Identical corresponding lines are displayed with a transparent background color. If corresponding lines differ, they are displayed with a light-colored background color (green for the expected value and red for the generated value). Individual characters that differ within corresponding lines are displayed with a darker background color (green for the expected value and red for the generated value).
 
+    If both values differ only in whitespace, such as spaces, tabs or newlines, a note above the comparison says `Only whitespace differs.` and explains the difference. The comparison then shows the whitespace that differs as a symbol, for example a dot for a space, an arrow for a tab, and a return arrow for a newline. A common example is a space at the end of a line that is not in the expected output.
+
 -   General feedback about the executed test. For this feedback, the judge has complete freedom regarding the formatting, allowing for both textual and graphical feedback.
 
     ![A wrong test with a diff and a judge-drawn graphic below it](./visual-feedback-en.png)
