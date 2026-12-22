@@ -29,15 +29,15 @@ De beschrijving moet in Markdown geschreven zijn (`description.<taal>.md`): een 
 
 De velden die elk widgetbestand heeft, staan beschreven onder [widgetbestanden](/nl/references/exercise-description/widgets#widgetbestanden). Een vraag voegt de onderstaande velden toe.
 
-- **`points`** (getal, optioneel): het aantal punten dat de vraag waard is, minstens `0`, in stappen van `0.01`. Standaard is dit `1`. Enkel een automatisch beoordeelde vraag, zoals een meerkeuzevraag, gebruikt het. De automatisch beoordeelde vragen van één beschrijving zijn samen hoogstens `999.99` punten waard.
-- **`grading`** (object, verplicht bij meerkeuze): de gegevens waarmee de vraag beoordeeld wordt, bijvoorbeeld de juiste opties. Die worden niet met de pagina meegestuurd. Na het indienen krijgt de student enkel het oordeel per vraag en de feedback bij de geselecteerde opties.
-- de velden van het type, zie [Open vraag](#open-vraag) en [Meerkeuzevraag](#meerkeuzevraag).
+- **`points`** (getal, optioneel): het aantal punten dat de vraag waard is, minstens `0`, in stappen van `0.01`. Standaard is dit `1`. Enkel een automatisch beoordeelde vraag (meerkeuzevraag, volgordevraag en invultekst) gebruikt het. De automatisch beoordeelde vragen van één beschrijving zijn samen hoogstens `999.99` punten waard.
+- **`grading`** (object, verplicht bij automatisch beoordeelde vragen): de gegevens waarmee de vraag beoordeeld wordt, bijvoorbeeld de juiste opties. Die worden niet met de pagina meegestuurd. Na het indienen krijgt de student enkel het oordeel en de punten per vraag en, bij een meerkeuzevraag, de feedback bij de geselecteerde opties.
+- de velden van het type, zie [Open vraag](#open-vraag), [Meerkeuzevraag](#meerkeuzevraag), [Volgordevraag](#volgordevraag) en [Invultekst](#invultekst).
 
 Teksten kunnen per taal opgegeven worden, zoals beschreven onder [teksten per taal](/nl/references/exercise-description/widgets#teksten-per-taal). In een oefening maakt een ontbrekende taal de oefening ongeldig; bij andere activiteiten wordt het enkel gemeld.
 
 ### Id's moeten stabiel blijven
 
-Hernoem geen widget-id of optie-id nadat studenten hebben ingediend. De antwoorden blijven bewaard zoals ze ingediend zijn, maar bij de volgende hertest telt een vraag met een gewijzigde id, of een antwoord dat een hernoemde optie selecteerde, als onbeantwoord, waardoor de oplossing `Onvolledig` wordt (zie [Vragen aanpassen nadat studenten hebben ingediend](#vragen-aanpassen-nadat-studenten-hebben-ingediend)).
+Hernoem geen widget-id, optie-id, item-id of id van een open plek nadat studenten hebben ingediend. De antwoorden blijven bewaard zoals ze ingediend zijn. Bij de volgende hertest telt een vraag met een gewijzigde id als onbeantwoord. Dat geldt ook voor een antwoord dat een hernoemde optie selecteerde of een hernoemd item of een hernoemde open plek bevat. De oplossing wordt dan `Onvolledig` (zie [Vragen aanpassen nadat studenten hebben ingediend](#vragen-aanpassen-nadat-studenten-hebben-ingediend)).
 
 ::: warning De antwoordsleutel van een openbare repository is openbaar
 De `grading`-sectie is voor studenten verborgen in Dodona, maar ze maakt deel uit van je repository. Als de repository openbaar is, kan iedereen de juiste antwoorden op GitHub lezen.
@@ -62,6 +62,98 @@ De `grading`-sectie is voor studenten verborgen in Dodona, maar ze maakt deel ui
 
 De beoordeling is alles of niets: de geselecteerde opties moeten gelijk zijn aan de juiste opties om de `points` van de vraag te verdienen, anders is de score 0.
 
+## Volgordevraag
+
+`type: ordering`. Een student zet een lijst items in de juiste volgorde.
+
+- **`prompt`** (tekst, verplicht): de vraag.
+- **`items`** (lijst, verplicht, minstens 2): de items om te ordenen. Elk item heeft een `id` (met hetzelfde patroon als widget-id's) en een `text`, die een tekst per taal kan zijn. Markdown en HTML erin worden getoond zoals je ze typt; wiskundige formules worden opgemaakt.
+- **`grading.order`** (lijst, verplicht): de id's van de items in de juiste volgorde, elk item precies één keer.
+
+De beoordeling is alles of niets: de volgorde van de student moet gelijk zijn aan `grading.order` om de `points` van de vraag te verdienen, anders is de score 0. De student krijgt de juiste volgorde nooit te zien.
+
+Er is geen veld `shuffle`. Dodona berekent de getoonde volgorde uit de activiteit, het widget-id en de item-id's, niet uit `grading.order`. Ze is dezelfde voor elke student en elke taal. Soms is het de juiste volgorde: bij ongeveer 1 op 6 vragen met 3 items, en ongeveer 1 op 24 met 4 items. Controleer de vraag dus in de voorvertoning. Wil je een andere volgorde, hernoem dan een item-id, maar enkel voordat studenten hebben ingediend (zie [id's moeten stabiel blijven](#id-s-moeten-stabiel-blijven)).
+
+::: warning Item-id's zijn zichtbaar voor studenten
+De item-id's staan in de broncode van de pagina. Kies geen id's die de volgorde verraden, zoals `step1` tot `step4`, of id's die alfabetisch gesorteerd de juiste volgorde geven. Dodona controleert dit niet.
+:::
+
+Studenten zien een genummerde lijst van de items, met knoppen om elk item omhoog of omlaag te verplaatsen. Met het toetsenbord gaan ze met `Tab` naar een item, pakken ze het op met `Enter` of `Spatie`, verplaatsen ze het met de pijltjes omhoog en omlaag en zetten ze het neer met `Enter`, `Spatie` of `Escape`. Schermlezers kondigen elke verplaatsing aan. De vraag telt als onbeantwoord tot de student minstens één keer een item verplaatst, ook wanneer de getoonde volgorde al juist is. In dat geval moet de student een item verplaatsen en weer terugzetten.
+
+```yaml
+version: 1
+type: ordering
+id: planets
+prompt:
+  en: Order these planets from closest to the sun to farthest from it.
+  nl: Zet deze planeten in volgorde, van dicht bij de zon tot ver ervan.
+items:
+  - id: mars
+    text: { en: Mars, nl: Mars }
+  - id: venus
+    text: { en: Venus, nl: Venus }
+  - id: jupiter
+    text: { en: Jupiter, nl: Jupiter }
+  - id: earth
+    text: { en: Earth, nl: Aarde }
+grading:
+  order: [venus, earth, mars, jupiter]
+```
+
+## Invultekst
+
+`type: fill-in-text`. Een student vult de open plekken in een tekst aan, ook bekend als invuloefening, gatentekst of cloze-toets.
+
+- **`prompt`** (tekst, optioneel): een instructie boven de tekst. Zonder prompt benoemt de tekst zelf de vraag.
+- **`text`** (tekst, verplicht): de tekst met open plekken, die een tekst per taal kan zijn. Elke open plek schrijf je als <code v-pre>{{id}}</code>, waarbij de id hetzelfde patroon volgt als widget-id's. Het is platte tekst: Markdown en HTML worden niet omgezet, en regeleindes blijven behouden (een YAML-blok met `|` is handig voor meerdere regels). Wiskundige formules worden wel opgemaakt, met dezelfde scheidingstekens als in de [beschrijving](/nl/references/exercise-description/#wiskundige-formules). Een open plek mag maar één keer in een tekst voorkomen, en de tekst van elke taal moet dezelfde open plekken bevatten.
+- **`bank`** (optioneel): een woordenbank, ofwel een lijst woorden (minstens één, nooit een losse waarde) ofwel een map van `en` en `nl` naar zulke lijsten. Met een woordenbank is elke open plek een keuzelijst met de woorden van de bank, alfabetisch gesorteerd, plus een lege keuze. Zonder woordenbank is elke open plek een tekstveld. De woordenbank moet van elke open plek een aanvaard antwoord bevatten, in elke taal.
+- **`grading.blanks`** (map, verplicht): de aanvaarde antwoorden per id van een open plek, in een van deze vormen:
+  - één waarde: `pi: "3,14"`;
+  - een lijst: `capital: [Brussels, Bruxelles]`;
+  - een map per taal, met telkens een waarde of een lijst: `river: { en: Scheldt, nl: Schelde }`;
+  - een object met `accept` (een van de vormen hierboven) en `case_sensitive` (`true` of `false`) voor die open plek.
+- **`grading.case_sensitive`** (boolean, optioneel): of hoofdletters belangrijk zijn in alle open plekken. Standaard is dit `false`. De `case_sensitive` van een afzonderlijke open plek krijgt voorrang.
+
+De beoordeling geeft gedeeltelijke punten: de vraag levert `points × juiste open plekken / open plekken` op, afgerond op `0.01`. Ze is enkel `Correct` als elke open plek juist is. Anders is ze `Fout`, maar behoudt ze die score. Zodra minstens één open plek ingevuld is, telt een lege open plek als fout. Als elke open plek leeg is, is de vraag onbeantwoord, waardoor de oplossing `Onvolledig` wordt. Bij 3 open plekken waarvan er 2 juist zijn, geeft `points: 3` 2 op 3 punten, en de standaard van 1 punt geeft 0.67. Stel `points` in op het aantal open plekken om elke juiste open plek één punt waard te maken. De student krijgt nooit te zien welke open plekken juist zijn.
+
+Spaties vooraan en achteraan worden genegeerd, en meerdere spaties na elkaar tellen als één. Dodona vergelijkt tekens na Unicode-normalisatie, dus superscript en subscript tellen als gewone tekens: `m²` komt overeen met `m2`, `H₂O` met `H2O` en `2³` met `23`. Gebruik dus geen exponent als aanvaard antwoord als de gewone cijfers fout moeten zijn.
+
+::: warning Zet antwoorden die op getallen lijken tussen aanhalingstekens
+Zet aanvaarde antwoorden en woorden van de woordenbank die op getallen lijken tussen aanhalingstekens. YAML leest `3,14` als 314, `012` als 10, `12:30` als 45000, `3.10` als 3.1 en `[3,14]` als twee antwoorden (3 en 14), en Dodona waarschuwt je niet. Een getal wordt als tekst vergeleken, dus `1989` zonder aanhalingstekens werkt. Gebruik bij twijfel aanhalingstekens. Ook woorden zoals `yes`, `no`, `true` en `false`, en datums, hebben ze nodig: zonder aanhalingstekens is de oefening ongeldig.
+:::
+
+::: warning Id's van open plekken zijn zichtbaar voor studenten
+De id's van de open plekken staan in de broncode van de pagina, dus een id mag het antwoord niet zijn of bevatten. <code v-pre>{{brussels}}</code> verraadt het; gebruik <code v-pre>{{capital}}</code>.
+:::
+
+Schermlezers benoemen elke open plek, bijvoorbeeld "Open plek 1 van 3". De vraag telt als beantwoord zodra één open plek ingevuld is, maar de teller van beantwoorde vragen in het indienpaneel telt haar pas mee als elke open plek ingevuld is.
+
+```yaml
+version: 1
+type: fill-in-text
+id: geography
+points: 3
+prompt:
+  en: Complete the sentences.
+  nl: Vul de zinnen aan.
+text:
+  en: |
+    The capital of Belgium is {{capital}}.
+    Antwerp lies on the river {{river}}.
+    Rounded to two decimals, pi is {{pi}}.
+  nl: |
+    De hoofdstad van België is {{capital}}.
+    Antwerpen ligt aan de {{river}}.
+    Afgerond op twee decimalen is pi {{pi}}.
+grading:
+  blanks:
+    capital:
+      accept: { en: Brussels, nl: Brussel }
+      case_sensitive: true
+    river: { en: Scheldt, nl: Schelde }
+    pi: ["3,14", "3.14"]
+```
+
 ## Een oplossing beoordelen
 
 Elke oplossing bevat de antwoorden op alle vragen van de pagina. Haar status is de eerste regel die van toepassing is:
@@ -78,7 +170,7 @@ De score is de som van de scores die elke automatisch beoordeelde vraag toekent.
 ::: warning Hertesten beoordeelt elk antwoord opnieuw
 Wanneer je een oplossing hertest, wordt elk bewaard antwoord opnieuw beoordeeld aan de hand van de huidige widgetbestanden. De antwoorden zelf worden nooit herschreven.
 
-- Een vraag die na het indienen toegevoegd is, telt als onbeantwoord, waardoor de oplossing `Onvolledig` wordt. Hetzelfde geldt voor een antwoord dat niet meer bij zijn vraag past, bijvoorbeeld een antwoord dat een optie selecteert die je verwijderd hebt.
+- Een vraag die na het indienen toegevoegd is, telt als onbeantwoord, waardoor de oplossing `Onvolledig` wordt. Hetzelfde geldt voor een antwoord dat niet meer bij zijn vraag past, bijvoorbeeld een antwoord dat een optie selecteert die je verwijderd hebt, of een volgorde van voor je een item toevoegde. Een open plek die je aan een invultekst toevoegt, telt als leeg, waardoor een antwoord dat `Correct` was `Fout` wordt, met gedeeltelijke punten.
 - Een vraag die verwijderd is valt weg uit het resultaat.
 
 Een foute aanpassing gevolgd door hertesten verandert dus de resultaten. Draai de commit terug en hertest opnieuw om ze te herstellen.
@@ -93,6 +185,8 @@ Een oefening krijgt ook deze controles, per taal van de beschrijving:
 - een HTML-beschrijving;
 - een tekstmap in de `text` van een optie of in `grading.feedback` waarin een taal van de beschrijving ontbreekt;
 - een id in `grading.correct` of een sleutel van `grading.feedback` die geen optie is, of twee opties met dezelfde id;
+- bij een volgordevraag: `grading.order` noemt een item dat niet bestaat, vermeldt niet elk item of vermeldt een item meer dan eens; twee items hebben dezelfde id; in de `text` van een item ontbreekt een taal van de beschrijving;
+- bij een invultekst: de tekst heeft geen open plekken, of een open plek komt er meer dan eens in voor; de teksten van de talen bevatten niet dezelfde open plekken; een open plek heeft geen aanvaarde antwoorden in `grading.blanks`, of `grading.blanks` heeft antwoorden voor een open plek die niet bestaat; de woordenbank van een taal bevat geen enkel aanvaard antwoord van een open plek; in een tekst, woordenbank of map van antwoorden ontbreekt een taal van de beschrijving;
 - automatisch beoordeelde vragen op één beschrijving die samen meer dan `999.99` punten waard zijn.
 
 ## Voorbeeld
