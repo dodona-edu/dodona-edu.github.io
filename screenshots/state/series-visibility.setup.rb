@@ -1,6 +1,6 @@
 # bin/rails runner screenshots/state/series-visibility.setup.rb
 #
-# SS-1 (series-settings, EN only) shows the three non-default visibility
+# SS-1 (series-settings) shows the three non-default visibility
 # banners at once. Gives course 11's series 51-53 the three visibilities
 # in one shot: hidden, secret-link (closed), and timed (future start).
 # Idempotent.
