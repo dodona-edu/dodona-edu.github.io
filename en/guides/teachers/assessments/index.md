@@ -161,7 +161,13 @@ Dodona refuses a file, and keeps the previous one, when the file:
 * is not a `.seb` file that Dodona can read;
 * has a block rule in its URL filter that could block Dodona, such as `*` or `dodona.be`. A block rule with a regular expression is always refused, because Dodona can't check it: use a rule without a regular expression, such as `facebook.com`.
 
-The message under the field names the refused file and the reason. To remove your file, click the bin next to the field and save the form.
+The message under the field names the refused file and the reason.
+
+Once a file is stored, the form shows its name. You can still change it:
+
+* To download the file, click its name. You get the settings you uploaded, not the version Dodona adjusts for your students, so you can edit the file in the configuration tool and upload it again. Only course administrators can download it.
+* To upload another file, click `Replace`, choose the file and save the form.
+* To remove the file, click the bin and save the form. Until you save, `Undo` brings the file back.
 
 #### What Dodona sets in your file
 

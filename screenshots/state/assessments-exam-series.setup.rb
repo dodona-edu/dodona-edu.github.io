@@ -57,9 +57,9 @@ series.exam_sessions.destroy_all
 exercises = Exercise.where(id: [9_328_740, 14_589_228]).to_a
 exercises = Exercise.where(repository_id: [1, 2]).order(:id).limit(2).to_a if exercises.size < 2
 exercises.each do |exercise|
-  next if series.exercises.include?(exercise)
+  next if series.activities.include?(exercise)
 
-  series.exercises << exercise
+  series.activities << exercise
 end
 series.series_memberships.find_each { |sm| AddActivityStatusesJob.perform_now(sm) }
 

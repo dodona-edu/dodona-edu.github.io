@@ -1950,7 +1950,7 @@ shots:
       - Restrict Dodona to assessment content checkbox (checked); the password and auto-stop checkboxes unchecked
       - Require Safe Exam Browser checkbox (checked) with its help text
       - Quit password field with the fixed password and its refresh/show buttons
-      - Configuration file field showing the stored file name and the bin, with its help text
+      - Configuration file field showing the stored file name as a download link, Replace and the bin, with its help text
 
   - id: ASSESS-7
     page: guides/teachers/assessments
