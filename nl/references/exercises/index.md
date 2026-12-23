@@ -306,6 +306,23 @@ grading:
     print(average([3, 4, 5]))
 ```
 
+## Antwoorden controleren
+
+Elke automatisch beoordeelde vraag heeft een knop `Controleer`, open vragen niet. Wie niet kan indienen, zoals een bezoeker, ziet die knop niet.
+
+`Controleer` dient alle antwoorden in, net als `Indienen` in het indienpaneel. Het enige verschil is welke oordelen de student te zien krijgt:
+
+- `Controleer` toont van de gecontroleerde vraag het oordeel (`Correct` of `Fout`), de punten en eventuele feedback, of `Niet beantwoord` als er geen antwoord is. Vragen die eerder gecontroleerd werden, behouden hun oordeel zolang hun antwoord niet verandert. De andere vragen tonen geen oordeel.
+- `Indienen` toont het oordeel van elke automatisch beoordeelde vraag.
+
+Een oordeel staat onder de vraag en in de lijst met antwoorden in het indienpaneel. `Op deze pagina` toont een vinkje bij `Correct` en een kruisje bij `Fout`. Als de student een antwoord wijzigt, verdwijnt het oordeel tot de student die vraag opnieuw controleert of op `Indienen` klikt.
+
+Na het herladen van de pagina of bij een later bezoek krijgen ongewijzigde antwoorden het oordeel van de laatste oplossing terug. Dat gebeurt niet als je het widgetbestand van de vraag sindsdien aanpaste, of als de pagina nu in een andere taal staat dan bij het indienen.
+
+In de indiengeschiedenis en op de pagina van een oplossing zien studenten alle antwoorden, maar enkel een oordeel bij de vragen die er meteen na het indienen een toonden. Na een hertest is dat het nieuwe oordeel. Een cursusbeheerder die de oplossing van een student opent, ziet elk oordeel.
+
+Tussen twee oplossingen van een student moeten minstens 5 seconden zitten, ook als er een van `Controleer` komt. Klikt de student sneller op `Controleer`, dan wordt er niets ingediend en verschijnt een melding om even te wachten.
+
 ## Een oplossing beoordelen
 
 Elke oplossing bevat de antwoorden op alle vragen van de pagina. Haar status is de eerste regel die van toepassing is:
@@ -314,6 +331,8 @@ Elke oplossing bevat de antwoorden op alle vragen van de pagina. Haar status is 
 2. Een automatisch beoordeeld antwoord is fout: `Fout`.
 3. Minstens één antwoord is beoordeeld en geen enkel is fout: `Correct`.
 4. Anders (alle vragen zijn beantwoord, maar geen enkele is beoordeeld, bijvoorbeeld een pagina met enkel open vragen): `Ingediend`.
+
+Ook een oplossing via `Controleer` krijgt deze status voor de hele pagina. Die kan dus `Onvolledig` of `Fout` zijn terwijl de gecontroleerde vraag juist is.
 
 De score is de som van de scores die elke automatisch beoordeelde vraag toekent. De maximumscore telt enkel automatisch beoordeelde vragen. Als geen enkele vraag automatisch beoordeeld wordt, zijn de score en de maximumscore leeg.
 
