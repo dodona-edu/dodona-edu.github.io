@@ -29,15 +29,15 @@ The description must be written in Markdown (`description.<lang>.md`): an HTML d
 
 The fields every widget file has are described under [widget files](/en/references/exercise-description/widgets#widget-files). A question adds the fields below.
 
-- **`points`** (number, optional): the points the question is worth, at least `0`, in steps of `0.01`. The default is `1`. Only a question that is graded automatically, such as a multiple-choice question, uses it. The graded questions of one description are worth at most `999.99` points together.
-- **`grading`** (object, required for multiple choice): the data used to grade the question, for example the correct options. It is not sent with the page. After a hand-in, the student receives only the verdict of each question and the feedback of the options they selected.
-- the fields of the type, see [Open question](#open-question) and [Multiple choice](#multiple-choice).
+- **`points`** (number, optional): the points the question is worth, at least `0`, in steps of `0.01`. The default is `1`. Only a question that is graded automatically (multiple choice, ordering and fill-in text) uses it. The graded questions of one description are worth at most `999.99` points together.
+- **`grading`** (object, required for automatically graded questions): the data used to grade the question, for example the correct options. It is not sent with the page. After a hand-in, the student receives only the verdict and the points of each question and, for multiple choice, the feedback of the options they selected.
+- the fields of the type, see [Open question](#open-question), [Multiple choice](#multiple-choice), [Ordering](#ordering) and [Fill-in text](#fill-in-text).
 
 Texts can be given per language, as described under [texts per language](/en/references/exercise-description/widgets#texts-per-language). In an exercise a missing language makes the exercise not valid; on other activities it is only reported.
 
 ### Ids must stay stable
 
-Do not rename a widget id or an option id after students have handed in. The answers stay stored as they were handed in, but at the next retest a question whose id changed, or an answer that selected a renamed option, counts as unanswered, so the hand-in becomes `Incomplete` (see [Changing questions after hand-ins](#changing-questions-after-hand-ins)).
+Do not rename a widget id, an option id, an item id or a blank id after students have handed in. The answers stay stored as they were handed in. At the next retest, a question whose id changed counts as unanswered. So does an answer that selected a renamed option or holds a renamed item or blank. The hand-in then becomes `Incomplete` (see [Changing questions after hand-ins](#changing-questions-after-hand-ins)).
 
 ::: warning The answer key of a public repository is public
 The `grading` section is hidden from students in Dodona, but it is part of your repository. If the repository is public, everyone can read the correct answers on GitHub.
@@ -62,6 +62,98 @@ The `grading` section is hidden from students in Dodona, but it is part of your 
 
 Grading is all or nothing: the selected options must equal the correct options to earn the `points` of the question, otherwise the score is 0.
 
+## Ordering
+
+`type: ordering`. A student puts a list of items in the correct order.
+
+- **`prompt`** (text, required): the question.
+- **`items`** (list, required, at least 2): the items to order. Each item has an `id` (following the same pattern as widget ids) and a `text`, which can be a text per language. Markdown and HTML in it are shown as typed; math is formatted.
+- **`grading.order`** (list, required): the item ids in the correct order, each item exactly once.
+
+Grading is all or nothing: the order of the student must equal `grading.order` to earn the `points` of the question, otherwise the score is 0. The student never sees the correct order.
+
+There is no `shuffle` field. Dodona computes the shown order from the activity, the widget id and the item ids, not from `grading.order`. It is the same for every student and language. Sometimes it is the correct order: for about 1 in 6 questions with 3 items, and about 1 in 24 with 4 items. So check the question in the preview. To get another order, rename an item id, but only before students have handed in (see [ids must stay stable](#ids-must-stay-stable)).
+
+::: warning Item ids are visible to students
+The item ids are part of the page source. Do not choose ids that give the order away, such as `step1` to `step4`, or ids that sort alphabetically into the correct order. Dodona does not check this.
+:::
+
+Students see a numbered list of the items, with buttons to move each item up or down. With the keyboard, they go to an item with `Tab`, pick it up with `Enter` or `Space`, move it with the up and down arrows and put it down with `Enter`, `Space` or `Escape`. Screen readers announce each move. The question counts as unanswered until the student moves an item at least once, even when the shown order is already correct. In that case the student has to move an item away and back.
+
+```yaml
+version: 1
+type: ordering
+id: planets
+prompt:
+  en: Order these planets from closest to the sun to farthest from it.
+  nl: Zet deze planeten in volgorde, van dicht bij de zon tot ver ervan.
+items:
+  - id: mars
+    text: { en: Mars, nl: Mars }
+  - id: venus
+    text: { en: Venus, nl: Venus }
+  - id: jupiter
+    text: { en: Jupiter, nl: Jupiter }
+  - id: earth
+    text: { en: Earth, nl: Aarde }
+grading:
+  order: [venus, earth, mars, jupiter]
+```
+
+## Fill-in text
+
+`type: fill-in-text`. A student completes the blanks in a text, also known as a cloze.
+
+- **`prompt`** (text, optional): an instruction above the text. Without a prompt, the text itself names the question.
+- **`text`** (text, required): the text with blanks, which can be a text per language. Each blank is written as <code v-pre>{{id}}</code>, where the id follows the same pattern as widget ids. It is plain text: Markdown and HTML are not rendered, and line breaks are kept (a YAML block scalar `|` is handy for several lines). Math is formatted, with the same delimiters as in the [description](/en/references/exercise-description/#math-snippets). A blank may occur only once in a text, and the text of every language must hold the same blanks.
+- **`bank`** (optional): a word bank, either a list of words (at least one, never a single value) or a map from `en` and `nl` to such lists. With a bank, every blank is a dropdown with the words of the bank, sorted alphabetically, plus an empty choice. Without a bank, every blank is a text field. The bank must hold an accepted answer of every blank, in every language.
+- **`grading.blanks`** (map, required): the accepted answers per blank id, in one of these forms:
+  - one value: `pi: "3,14"`;
+  - a list: `capital: [Brussels, Bruxelles]`;
+  - a map per language, each a value or a list: `river: { en: Scheldt, nl: Schelde }`;
+  - an object with `accept` (any of the forms above) and `case_sensitive` (`true` or `false`) for that blank.
+- **`grading.case_sensitive`** (boolean, optional): whether case matters in all blanks. The default is `false`. The `case_sensitive` of a single blank takes precedence.
+
+Grading gives partial points: the question earns `points × right blanks / blanks`, rounded to `0.01`. It is `Correct` only when every blank is right. Otherwise it is `Wrong`, but keeps that score. Once at least one blank is filled, an empty blank counts as wrong. With every blank empty, the question is unanswered, so the submission becomes `Incomplete`. With 3 blanks of which 2 are right, `points: 3` gives 2 of 3 points, and the default of 1 point gives 0.67. Set `points` to the number of blanks to make each right blank worth one point. The student never sees which blanks are right.
+
+Leading and trailing spaces are ignored, and several spaces in a row count as one. Dodona compares characters after Unicode normalisation, so superscripts and subscripts count as plain characters: `m²` matches `m2`, `H₂O` matches `H2O` and `2³` matches `23`. So do not use an exponent as an accepted answer if the plain digits must be wrong.
+
+::: warning Quote answers that look like numbers
+Put quotes around accepted answers and bank words that look like numbers. YAML reads `3,14` as 314, `012` as 10, `12:30` as 45000, `3.10` as 3.1 and `[3,14]` as two answers (3 and 14), and Dodona does not warn you. A number is compared as its text, so `1989` without quotes works. When in doubt, use quotes. Words such as `yes`, `no`, `true` and `false`, and dates, need them too: without quotes the exercise is not valid.
+:::
+
+::: warning Blank ids are visible to students
+The blank ids are part of the page source, so a blank id must not be or contain the answer. <code v-pre>{{brussels}}</code> gives it away; use <code v-pre>{{capital}}</code>.
+:::
+
+Screen readers name each blank, for example "Blank 1 of 3". The question counts as answered once one blank is filled, but the count of answered questions in the hand-in panel only includes it when every blank is filled.
+
+```yaml
+version: 1
+type: fill-in-text
+id: geography
+points: 3
+prompt:
+  en: Complete the sentences.
+  nl: Vul de zinnen aan.
+text:
+  en: |
+    The capital of Belgium is {{capital}}.
+    Antwerp lies on the river {{river}}.
+    Rounded to two decimals, pi is {{pi}}.
+  nl: |
+    De hoofdstad van België is {{capital}}.
+    Antwerpen ligt aan de {{river}}.
+    Afgerond op twee decimalen is pi {{pi}}.
+grading:
+  blanks:
+    capital:
+      accept: { en: Brussels, nl: Brussel }
+      case_sensitive: true
+    river: { en: Scheldt, nl: Schelde }
+    pi: ["3,14", "3.14"]
+```
+
 ## Grading a hand-in
 
 Every hand-in contains the answers to all questions of the page. Its status is the first rule that matches:
@@ -78,7 +170,7 @@ The score is the sum of the scores awarded by each automatically graded question
 ::: warning A retest grades every answer again
 When a hand-in is retested, every stored answer is graded again against the current widget files. The answers themselves are never rewritten.
 
-- A question that was added since the hand-in counts as unanswered, so the hand-in becomes `Incomplete`. The same goes for an answer that no longer fits its question, for example one that selects an option you removed.
+- A question that was added since the hand-in counts as unanswered, so the hand-in becomes `Incomplete`. The same goes for an answer that no longer fits its question, for example one that selects an option you removed, or an order from before you added an item. A blank you add to a fill-in text counts as empty, so an answer that was `Correct` becomes `Wrong` with partial points.
 - A question that was removed drops out of the result.
 
 A wrong edit followed by a retest therefore changes grades. Reverting the commit and retesting again restores them.
@@ -93,6 +185,8 @@ An exercise also gets these checks, per description language:
 - an HTML description;
 - a language map in an option's `text` or in `grading.feedback` that lacks a language of the description;
 - an id in `grading.correct` or a key of `grading.feedback` that names no option, or two options with the same id;
+- in an ordering question: `grading.order` names an item that does not exist, does not list every item or lists an item more than once; two items have the same id; an item `text` lacks a language of the description;
+- in a fill-in text: the text has no blanks, or a blank occurs more than once in it; the texts of the languages do not hold the same blanks; a blank has no accepted answers in `grading.blanks`, or `grading.blanks` has answers for a blank that does not exist; the word bank of a language holds none of the accepted answers of a blank; a text, word bank or answer map lacks a language of the description;
 - graded questions on one description that are worth more than `999.99` points together.
 
 ## Example
