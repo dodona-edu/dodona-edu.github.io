@@ -29,15 +29,17 @@ The description must be written in Markdown (`description.<lang>.md`): an HTML d
 
 The fields every widget file has are described under [widget files](/en/references/exercise-description/widgets#widget-files). A question adds the fields below.
 
-- **`points`** (number, optional): the points the question is worth, at least `0`, in steps of `0.01`. The default is `1`. Only a question that is graded automatically (multiple choice, ordering and fill-in text) uses it. The graded questions of one description are worth at most `999.99` points together.
-- **`grading`** (object, required for automatically graded questions): the data used to grade the question, for example the correct options. It is not sent with the page. After a hand-in, the student receives only the verdict and the points of each question and, for multiple choice, the feedback of the options they selected.
-- the fields of the type, see [Open question](#open-question), [Multiple choice](#multiple-choice), [Ordering](#ordering) and [Fill-in text](#fill-in-text).
+- **`points`** (number, optional): the points the question is worth, at least `0`, in steps of `0.01`. The default is `1`. Only a question that is graded automatically (multiple choice, ordering, fill-in text, fill-in table and Parsons problem) uses it. The graded questions of one description are worth at most `999.99` points together.
+- **`grading`** (object, required for automatically graded questions): the data used to grade the question, for example the correct options. It is not sent with the page, except for the code of the blocks of a [Parsons problem](#parsons-problem). After a hand-in, the student receives only the verdict and the points of each question and, for multiple choice, the feedback of the options they selected.
+- the fields of the type, see [Open question](#open-question), [Multiple choice](#multiple-choice), [Ordering](#ordering), [Fill-in text](#fill-in-text), [Fill-in table](#fill-in-table) and [Parsons problem](#parsons-problem).
 
 Texts can be given per language, as described under [texts per language](/en/references/exercise-description/widgets#texts-per-language). In an exercise a missing language makes the exercise not valid; on other activities it is only reported.
 
 ### Ids must stay stable
 
 Do not rename a widget id, an option id, an item id or a blank id after students have handed in. The answers stay stored as they were handed in. At the next retest, a question whose id changed counts as unanswered. So does an answer that selected a renamed option or holds a renamed item or blank. The hand-in then becomes `Incomplete` (see [Changing questions after hand-ins](#changing-questions-after-hand-ins)).
+
+The blocks of a [Parsons problem](#parsons-problem) have no ids, but if you edit the code of a block or remove a block, earlier answers that used that block count as unanswered at the next retest. If you reorder or re-indent the solution, or add a block, they stay answered and are graded again.
 
 ::: warning The answer key of a public repository is public
 The `grading` section is hidden from students in Dodona, but it is part of your repository. If the repository is public, everyone can read the correct answers on GitHub.
@@ -154,6 +156,156 @@ grading:
     pi: ["3,14", "3.14"]
 ```
 
+## Fill-in table
+
+`type: fill-in-table`. A student completes the blank cells of a table, for example a trace table or a truth table.
+
+- **`prompt`** (text, optional): the instruction above the table. Without a prompt, the header row names the question.
+- **`columns`** (list, required, at least 1): the column headers, each a number or a text, which can be a text per language.
+- **`rows`** (list, required, at least 1): each row is a list with one cell per column. A cell is a given text or number, or a blank written as `{ blank: id }`. A given text can be a text per language, and an empty given cell is written as `''`. A blank id follows the same pattern as widget ids and occurs in only one cell.
+- **`grading.blanks`** (map, required) and **`grading.case_sensitive`** (boolean, optional): exactly as for the [fill-in text](#fill-in-text).
+
+Texts in the table are plain text: Markdown and HTML are shown as typed, math is formatted. There is no word bank: every blank is a text field.
+
+Answers are matched and partial points are given as for the [fill-in text](#fill-in-text). Set `points` to the number of blanks to make each right blank worth one point.
+
+::: warning Quote True, False and values that look like numbers
+The quoting rules for accepted answers of the [fill-in text](#fill-in-text) also apply here, and to given cells and column headers as well:
+
+- `True`, `False`, `yes`, `no`, `~` and dates without quotes make the exercise not valid. So does an empty cell between commas (write `''`), and a text that starts with `!`, such as `!A`.
+- `012` is shown as 10, `12:30` as 45000 and `3.10` as 3.1, without a warning.
+- `3,14` in a row between brackets is two cells, 3 and 14.
+- A text with square brackets or braces, such as `a[i]` or `$$x^{2}$$`, needs quotes as well. Use single quotes around a formula with a backslash, such as `'$$\neg A$$'`: between double quotes, YAML changes the backslash, often without a warning.
+:::
+
+Blank ids are part of the page source, as in the [fill-in text](#fill-in-text): an id such as `i-is-2` gives the answer away.
+
+Students see a table with a text field in each blank cell. On a narrow screen, a wide table scrolls sideways. Screen readers name each field by its column header and row number, for example "total, row 2", so give every column a header. The question counts as answered in the same way as a [fill-in text](#fill-in-text).
+
+```yaml
+version: 1
+type: fill-in-table
+id: running-total
+points: 5
+prompt:
+  en: The total starts at 0. In each step, i is added to the total and then goes up by 1. Complete the table.
+  nl: Het totaal begint op 0. In elke stap wordt i bij het totaal opgeteld en daarna met 1 verhoogd. Vul de tabel aan.
+columns:
+  - { en: step, nl: stap }
+  - i
+  - { en: total, nl: totaal }
+rows:
+  - [1, 1, { blank: total-first }]
+  - [2, { blank: i-second }, { blank: total-second }]
+  - [3, { blank: i-third }, { blank: total-third }]
+grading:
+  blanks:
+    total-first: 1
+    i-second: 2
+    total-second: 3
+    i-third: 3
+    total-third: 6
+```
+
+In a truth table, quote the given cells and the accepted answers:
+
+```yaml
+version: 1
+type: fill-in-table
+id: truth-table
+points: 4
+columns: [A, B, A and B]
+rows:
+  - ["True", "True", { blank: both }]
+  - ["True", "False", { blank: only-a }]
+  - ["False", "True", { blank: only-b }]
+  - ["False", "False", { blank: neither }]
+grading:
+  blanks:
+    both: "True"
+    only-a: "False"
+    only-b: "False"
+    neither: "False"
+```
+
+## Parsons problem
+
+`type: parsons`. A student builds a program from blocks of code by putting them in the right order and indenting them. This is also known as a Parsons puzzle.
+
+- **`prompt`** (text, required): the question.
+- **`language`** (required): the programming language of the code, for example `python`, used to colour the code. It is a plain string, the same for all page languages. If Dodona does not know the language, the code is shown without colours, and the validation does not report it.
+- **`grading.solution`** (required): the complete program, in the right order and with its indentation, as a YAML block scalar (`|`).
+- **`grading.distractors`** (optional): extra blocks that do not belong in the program, written the same way. Their indentation is ignored, but do not indent the first line deeper than a later one: then the file is not valid YAML.
+
+There is no `shuffle` field, and you do not give the blocks ids.
+
+Dodona splits each of the two `grading` fields into blocks separately:
+
+- Without a line `---`, every non-empty line is a block, a comment line too.
+- With one or more `---` lines, these lines separate the blocks, so a block can hold several lines. Such a block moves as a whole and keeps its inner indentation. You then need a `---` between every two blocks of that field.
+
+Indentation is four spaces per level, also for a language that usually uses two; a tab counts as four spaces. There are at most 20 levels.
+
+::: warning Indent the separator lines
+Indent a `---` line like the code around it. At the start of the line, `---` ends the YAML document, and Dodona ignores the rest of the file, often without a warning.
+:::
+
+Grading is all or nothing: the program of the student earns the `points` of the question only with the same blocks in the same order with the same indentation as `grading.solution`, otherwise the score is 0. The student never sees which line is wrong.
+
+- Only one order is right. If two lines can swap places without changing the program, put them together in one block: a student who swaps them gets no points.
+- Two blocks with the same code are interchangeable.
+- Grading compares whole blocks: two one-line distractors that together equal a block of two lines do not count as that block. So do not use the lines of a block of several lines as separate distractors.
+
+Unlike with the other types, the code of all blocks, distractors included, is sent with the page. The order, the indentation and which blocks are distractors are not.
+
+Students see two lists, `Blocks` and `Your program`. Dodona shows the blocks without indentation, in an order it computes as for an [ordering question](#ordering), the same for every student and language. A button adds a block to the end of the program. There, each block has buttons to move it up or down, indent it less or more, and remove it. With the keyboard:
+
+- `Tab` goes to a block.
+- `Enter` or `Space` on a block in `Blocks` adds it to the program and picks it up. On a block that is already in the program, it only picks the block up.
+- The up and down arrows then move the block, and left and right change its indentation. `Delete` or `Backspace` returns it to the blocks, and `Enter`, `Space` or `Escape` puts it down.
+
+Screen readers announce each change. The question counts as unanswered while the program is empty.
+
+```yaml
+version: 1
+type: parsons
+id: countdown
+prompt:
+  en: Build a program that prints 3, 2, 1 and then Liftoff!
+  nl: Bouw een programma dat 3, 2, 1 en daarna Liftoff! uitschrijft.
+language: python
+grading:
+  solution: |
+    n = 3
+    while n > 0:
+        print(n)
+        n = n - 1
+    print("Liftoff!")
+  distractors: |
+    n = n + 1
+    while n < 0:
+```
+
+A block of several lines, here the body of a function:
+
+```yaml
+version: 1
+type: parsons
+id: average
+prompt:
+  en: Build a program that prints the average of 3, 4 and 5.
+  nl: Bouw een programma dat het gemiddelde van 3, 4 en 5 uitschrijft.
+language: python
+grading:
+  solution: |
+    def average(numbers):
+    ---
+        total = sum(numbers)
+        return total / len(numbers)
+    ---
+    print(average([3, 4, 5]))
+```
+
 ## Grading a hand-in
 
 Every hand-in contains the answers to all questions of the page. Its status is the first rule that matches:
@@ -170,7 +322,7 @@ The score is the sum of the scores awarded by each automatically graded question
 ::: warning A retest grades every answer again
 When a hand-in is retested, every stored answer is graded again against the current widget files. The answers themselves are never rewritten.
 
-- A question that was added since the hand-in counts as unanswered, so the hand-in becomes `Incomplete`. The same goes for an answer that no longer fits its question, for example one that selects an option you removed, or an order from before you added an item. A blank you add to a fill-in text counts as empty, so an answer that was `Correct` becomes `Wrong` with partial points.
+- A question that was added since the hand-in counts as unanswered, so the hand-in becomes `Incomplete`. The same goes for an answer that no longer fits its question, for example one that selects an option you removed, an order from before you added an item, or a Parsons program with a block that you edited or removed. A blank you add to a fill-in text or a fill-in table counts as empty, so an answer that was `Correct` becomes `Wrong` with partial points.
 - A question that was removed drops out of the result.
 
 A wrong edit followed by a retest therefore changes grades. Reverting the commit and retesting again restores them.
@@ -187,6 +339,8 @@ An exercise also gets these checks, per description language:
 - an id in `grading.correct` or a key of `grading.feedback` that names no option, or two options with the same id;
 - in an ordering question: `grading.order` names an item that does not exist, does not list every item or lists an item more than once; two items have the same id; an item `text` lacks a language of the description;
 - in a fill-in text: the text has no blanks, or a blank occurs more than once in it; the texts of the languages do not hold the same blanks; a blank has no accepted answers in `grading.blanks`, or `grading.blanks` has answers for a blank that does not exist; the word bank of a language holds none of the accepted answers of a blank; a text, word bank or answer map lacks a language of the description;
+- in a fill-in table: the table has no blank cells; the same blank is in more than one cell; a row has a different number of cells than there are columns; a blank has no accepted answers in `grading.blanks`, or `grading.blanks` has answers for a blank that does not exist; a column header, cell or answer map lacks a language of the description;
+- in a Parsons problem: `grading.solution` has fewer than two blocks; the indentation of a block is not a multiple of four spaces; a block is indented more than 20 levels;
 - graded questions on one description that are worth more than `999.99` points together.
 
 ## Example
