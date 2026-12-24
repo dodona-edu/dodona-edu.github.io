@@ -69,3 +69,16 @@ data = res.read()
 conn.close()
 print(data)
 ```
+
+### Alle resultaten van een lange lijst ophalen
+
+De meeste lijsten zijn opgedeeld in pagina's van 20 resultaten, dus met één request krijg je niet altijd alles. Voeg `per_page` toe aan de URL om meer resultaten per pagina te krijgen (maximaal 100), en `page` om de pagina te kiezen, bijvoorbeeld [dodona.be/activities.json?per_page=50&page=2](https://dodona.be/activities.json?per_page=50&page=2).
+
+De headers van het antwoord vertellen je welke pagina je gekregen hebt:
+
+- `link`: de URL's van andere pagina's. Zolang er een URL met `rel="next"` bij staat, zijn er nog meer resultaten.
+- `current-page`: het nummer van deze pagina.
+- `page-limit`: het maximale aantal resultaten per pagina.
+- `total-count` en `total-pages`: het totale aantal resultaten en pagina's. Sommige lange lijsten, zoals je indieningen, hebben deze twee headers niet, omdat alles tellen te traag zou zijn.
+
+Om de volledige lijst op te halen, blijf je de `next`-URL opvragen tot er geen meer is. De activiteiten van een reeks zijn een uitzondering: zonder `per_page` krijg je ze allemaal tegelijk.
