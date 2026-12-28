@@ -25,7 +25,7 @@ Vervolgens kan je verschillende opties kiezen die de inhoud van de export beïnv
 
 ![Exporteerwizard stap 2: de vraag wat de export moet bevatten, gevolgd door de andere opties en de knop Start export](./export-options-nl.png)
 
-Klik op `Start export` om de download te starten. Op dat moment worden de ingediende oplossingen gezipt, dit kan even duren. Daarna wordt de download automatisch gestart. Met `Enkel de samenvatting` krijg je in plaats van een zip-bestand één csv-bestand dat naar de reeks genoemd is. Dit gaat sneller, omdat er geen code ingelezen moet worden. De deadline, de indiengeschiedenis en de studentenopties bepalen welke rijen erin staan. Wil je een rij voor elke oplossing en niet enkel voor de laatste, antwoord dan op `Wil je de indiengeschiedenis downloaden?` met `Ja, alle oplossingen`.
+Klik op `Start export` om de download te starten. Op dat moment worden de ingediende oplossingen gezipt, dit kan even duren. Daarna wordt de download automatisch gestart. Met `Enkel de samenvatting` krijg je in plaats van een zip-bestand één csv-bestand dat naar de reeks genoemd is. Dit gaat sneller, omdat er geen code ingelezen moet worden. De deadline, de indieningsgeschiedenis en de studentenopties bepalen welke rijen erin staan. Wil je een rij voor elke oplossing en niet enkel voor de laatste, antwoord dan op `Wil je de indieningsgeschiedenis downloaden?` met `Ja, alle oplossingen`.
 
 ![Exporteerwizard stap 3 met het voortgangsbericht "oplossingen aan het voorbereiden om te downloaden"](./export-started-nl.png)
 

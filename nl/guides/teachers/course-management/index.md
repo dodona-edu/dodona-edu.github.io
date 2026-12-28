@@ -40,7 +40,7 @@ Als cursusbeheerder kan je alles opvolgen wat binnen je cursus gebeurt. Om een o
 ![Cursusnavigatiebalk met het icoontje voor inzendingen, boven de cursuskaart met de statistiek "Ingediende oplossingen"](./course-submissions-link-nl.png)
 
 Het overzicht bevat heel wat informatie per inzending, zoals de naam van de gebruiker en de naam van de oefening, inclusief filters voor deze waarden. Ook de status, het tijdstip en een link naar de inzending zijn aanwezig.
-![Overzicht van inzendingen met zoekbalk, de filters Status en Gebruikerlabels, en filter-icoontjes naast de gebruikers- en oefeningnaam](./course-submissions-filter-nl.png)
+![Overzicht van inzendingen met zoekbalk, de filters Status en Gebruikerslabels, en filter-icoontjes naast de gebruikers- en oefeningnaam](./course-submissions-filter-nl.png)
 
 Als je klikt op het filter-icoontje voor de naam van een student of oefening, dan zal de lijst inzendingen gefilterd worden en enkel oplossingen tonen voor die specifieke gebruiker of oefening.
 
