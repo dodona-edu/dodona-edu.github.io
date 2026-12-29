@@ -306,6 +306,23 @@ grading:
     print(average([3, 4, 5]))
 ```
 
+## Checking answers
+
+Every automatically graded question has a `Check` button; open questions have none. Visitors and others who cannot submit do not see it.
+
+`Check` hands in all answers, just like `Submit` in the hand-in panel. The only difference is which verdicts the student sees:
+
+- `Check` shows the verdict (`Correct` or `Wrong`), points and any feedback of the checked question, or `Not answered` if it has no answer. Questions checked earlier keep their verdict as long as their answer is unchanged. All other questions show none.
+- `Submit` shows the verdict of every automatically graded question.
+
+A verdict shows under the question and in the list of answers in the hand-in panel. `On this page` shows a check mark for `Correct` and a cross for `Wrong`. Changing an answer removes its verdict until the next `Check` of that question or the next `Submit`.
+
+After a reload or a later visit, unchanged answers get the verdicts of the last submission back. A verdict does not return if you changed the question's widget file since that submission, or if the page is in another language than the submission.
+
+In the submission history and on a submission's page, students see all answers, but a verdict only for the questions that showed one right after that submission. After a retest, that is the new verdict. A course administrator who opens a student's submission sees every verdict.
+
+There must be at least 5 seconds between two submissions of a student, also when one comes from `Check`. If a student clicks `Check` sooner, nothing is handed in, and they are asked to wait a moment.
+
 ## Grading a hand-in
 
 Every hand-in contains the answers to all questions of the page. Its status is the first rule that matches:
@@ -314,6 +331,8 @@ Every hand-in contains the answers to all questions of the page. Its status is t
 2. An automatically graded answer is wrong: `Wrong`.
 3. At least one answer is graded and none is wrong: `Correct`.
 4. Otherwise (all questions are answered, but none is graded, for example a page with only open questions): `Submitted`.
+
+A submission made with `Check` also gets this status for the whole page. So it can be `Incomplete` or `Wrong` even though the checked question is right.
 
 The score is the sum of the scores awarded by each automatically graded question. The maximum score counts only automatically graded questions. When no question is graded automatically, the score and maximum score are empty.
 
