@@ -29,9 +29,9 @@ De beschrijving moet in Markdown geschreven zijn (`description.<taal>.md`): een 
 
 De velden die elk widgetbestand heeft, staan beschreven onder [widgetbestanden](/nl/references/exercise-description/widgets#widgetbestanden). Een vraag voegt de onderstaande velden toe.
 
-- **`points`** (getal, optioneel): het aantal punten dat de vraag waard is, minstens `0`, in stappen van `0.01`. Standaard is dit `1`. Enkel een automatisch beoordeelde vraag (meerkeuzevraag, volgordevraag, invultekst, invultabel en Parsons-probleem) gebruikt het. De automatisch beoordeelde vragen van één beschrijving zijn samen hoogstens `999.99` punten waard.
-- **`grading`** (object, verplicht bij automatisch beoordeelde vragen): de gegevens waarmee de vraag beoordeeld wordt, bijvoorbeeld de juiste opties. Die worden niet met de pagina meegestuurd, behalve de code van de blokken van een [Parsons-probleem](#parsons-probleem). Na het indienen krijgt de student enkel het oordeel en de punten per vraag en, bij een meerkeuzevraag, de feedback bij de geselecteerde opties.
-- de velden van het type, zie [Open vraag](#open-vraag), [Meerkeuzevraag](#meerkeuzevraag), [Volgordevraag](#volgordevraag), [Invultekst](#invultekst), [Invultabel](#invultabel) en [Parsons-probleem](#parsons-probleem).
+- **`points`** (getal, optioneel): het aantal punten dat de vraag waard is, minstens `0`, in stappen van `0.01`. Standaard is dit `1`. Enkel een automatisch beoordeelde vraag (meerkeuzevraag, volgordevraag, invultekst, invultabel, Parsons-probleem en logische schakeling) gebruikt het. De automatisch beoordeelde vragen van één beschrijving zijn samen hoogstens `999.99` punten waard.
+- **`grading`** (object, verplicht bij automatisch beoordeelde vragen): de gegevens waarmee de vraag beoordeeld wordt, bijvoorbeeld de juiste opties. Die worden niet met de pagina meegestuurd, behalve de code van de blokken van een [Parsons-probleem](#parsons-probleem). Na het indienen krijgt de student enkel het oordeel en de punten per vraag, met twee uitzonderingen. Bij een meerkeuzevraag krijgt de student ook de feedback bij de geselecteerde opties. Bij een logische schakeling die werkt maar meer poorten heeft dan `max_gates`, krijgt de student ook de melding dat het met minder poorten kan.
+- de velden van het type, zie [Open vraag](#open-vraag), [Meerkeuzevraag](#meerkeuzevraag), [Volgordevraag](#volgordevraag), [Invultekst](#invultekst), [Invultabel](#invultabel), [Parsons-probleem](#parsons-probleem) en [Logische schakeling](#logische-schakeling).
 
 Teksten kunnen per taal opgegeven worden, zoals beschreven onder [teksten per taal](/nl/references/exercise-description/widgets#teksten-per-taal). In een oefening maakt een ontbrekende taal de oefening ongeldig; bij andere activiteiten wordt het enkel gemeld.
 
@@ -40,6 +40,8 @@ Teksten kunnen per taal opgegeven worden, zoals beschreven onder [teksten per ta
 Hernoem geen widget-id, optie-id, item-id of id van een open plek nadat studenten hebben ingediend. De antwoorden blijven bewaard zoals ze ingediend zijn. Bij de volgende hertest telt een vraag met een gewijzigde id als onbeantwoord. Dat geldt ook voor een antwoord dat een hernoemde optie selecteerde of een hernoemd item of een hernoemde open plek bevat. De oplossing wordt dan `Onvolledig` (zie [Vragen aanpassen nadat studenten hebben ingediend](#vragen-aanpassen-nadat-studenten-hebben-ingediend)).
 
 De blokken van een [Parsons-probleem](#parsons-probleem) hebben geen id's, maar als je de code van een blok aanpast of een blok verwijdert, tellen eerdere antwoorden die dat blok gebruikten bij de volgende hertest als onbeantwoord. Als je de volgorde of de inspringing van de oplossing wijzigt, of een blok toevoegt, blijven ze beantwoord en worden ze opnieuw beoordeeld.
+
+Als je bij een [logische schakeling](#logische-schakeling) een ingang hernoemt of verwijdert, of een poort uit `gates` verwijdert, tellen eerdere antwoorden die deze ingang of poort gebruiken bij de volgende hertest als onbeantwoord. Als je een uitgang hernoemt of verwijdert, telt elk eerder antwoord als onbeantwoord, omdat elk antwoord alle uitgangen bevat. Een student met zo'n antwoord begint opnieuw met een lege schakeling. Als je een naam aan `inputs` of een poort aan `gates` toevoegt, blijven eerdere antwoorden beantwoord.
 
 ::: warning De antwoordsleutel van een openbare repository is openbaar
 De `grading`-sectie is voor studenten verborgen in Dodona, maar ze maakt deel uit van je repository. Als de repository openbaar is, kan iedereen de juiste antwoorden op GitHub lezen.
@@ -306,6 +308,83 @@ grading:
     print(average([3, 4, 5]))
 ```
 
+## Logische schakeling
+
+`type: logic-circuit`. Een student bouwt een schakeling met logische poorten. Zo'n schakeling is ook bekend als een digitale schakeling. Dodona simuleert de schakeling om het antwoord te beoordelen.
+
+- **`prompt`** (tekst, verplicht): de vraag.
+- **`inputs`** en **`outputs`** (lijsten, verplicht, telkens minstens 1 en hoogstens 6 namen): de namen van de ingangen en uitgangen van de schakeling. Ze volgen hetzelfde patroon als widget-id's, en Dodona maakt een onderscheid tussen hoofdletters en kleine letters (`A` is niet `a`). Een naam mag maar één keer voorkomen in de twee lijsten samen, en mag niet de naam van een operator zijn (`and`, `Or`, ...).
+- **`gates`** (lijst, verplicht, minstens 1): de poorten die je aanbiedt, in kleine letters en elk hoogstens één keer: `and`, `or`, `not`, `nand`, `nor`, `xor`, `xnor`. De knoppen om een poort toe te voegen, staan in de volgorde van deze lijst. NOT heeft één ingang, elke andere poort heeft er precies twee. De constanten 0 en 1 zijn niet beschikbaar.
+- **`gate_names`** (boolean, optioneel, standaard `true`): met `false` tonen de knoppen enkel de vorm van een poort, en heten de poorten in de schakeling "Poort 1", "Poort 2" enzovoort in plaats van "AND 1". Bied in dat geval meer soorten poorten aan dan nodig, anders verraden de knoppen welke poorten studenten moeten gebruiken. De vormen zijn altijd zichtbaar, dus je kunt met deze vraag niet testen of studenten ze kunnen tekenen.
+- **`grading.outputs`** (map, verplicht): een formule voor elke uitgang, bijvoorbeeld `Q: A and not (B or C)`.
+- **`grading.max_gates`** (geheel getal, optioneel, minstens `1` en hoogstens `50`): hoeveel poorten een juiste schakeling hoogstens mag hebben.
+
+In een formule zijn de namen van de zeven poorten hierboven de operatoren, in hoofdletters of kleine letters. Dodona heeft eigen regels voor hun voorrang:
+
+- NOT heeft altijd voorrang, en AND heeft voorrang op OR: `not A and B or C` betekent `((not A) and B) or C`.
+- Elke andere combinatie van verschillende operatoren heeft haakjes nodig: de validatie meldt `A xor B and C`.
+- AND, OR en XOR mag je herhalen zonder haakjes: `A xor B xor C`.
+- Een herhaalde NAND, NOR of XNOR heeft haakjes nodig: `(A nand B) nand C`. Zonder haakjes zou je `A nand B nand C` ook kunnen lezen als één NAND-poort met drie ingangen, en dat geeft een ander resultaat.
+
+In andere notaties kunnen de regels anders zijn: in VHDL heeft bijvoorbeeld ook `A and B or C` haakjes nodig.
+
+::: warning Schrijf operatoren als woorden
+De validatie meldt symbolen zoals `!`, `&` en `+`, met één uitzondering: een `!` met een spatie erachter aan het begin van een formule. YAML laat dat teken weg, waardoor Dodona `Q: ! A and B` leest als `A and B`, zonder waarschuwing.
+:::
+
+De beoordeling is alles of niets. Dodona vergelijkt de waarheidstabel van de schakeling met die van de formules. Zijn de tabellen gelijk, dan verdient de schakeling de `points` van de vraag, hoe ze ook gebouwd is. Een uitgang die niet volledig verbonden is, telt als fout.
+
+Gebruik `max_gates` als het aantal poorten van de schakeling meetelt. Studenten zien deze limiet niet, dus zeg in de prompt dat het aantal meetelt. Poorten waar geen enkele uitgang van afhangt, rechtstreeks of via andere poorten, worden niet geteld. Een schakeling die werkt maar te veel poorten heeft, is `Fout` met 0 punten, en de student ziet de melding "Je schakeling werkt, maar het kan met minder poorten." Zonder `max_gates` maakt het aantal niet uit, maar een schakeling bevat nooit meer dan 50 poorten.
+
+Studenten krijgen nooit te zien welke uitgang of poort fout is.
+
+::: warning Los de vraag zelf op
+Dodona controleert niet of je met de aangeboden poorten en binnen `max_gates` een juiste schakeling kunt bouwen. Los de vraag dus zelf eens op in de voorvertoning.
+:::
+
+Studenten zien een knop voor elke aangeboden poort, een tekening van de schakeling en daaronder de lijst `Verbindingen`. Daar staat een keuzelijst voor elke ingang van een poort en elke uitgang van de schakeling, waarin studenten kiezen waar de waarde vandaan komt. Met de muis kunnen ze ook twee punten in de tekening verbinden door erop te klikken. Met het toetsenbord kunnen ze alles doen via de knoppen en de keuzelijsten.
+
+Dodona plaatst de poorten in de tekening, dus studenten verslepen ze niet. Een schakeling kan geen lus bevatten: in de keuzelijsten zijn de keuzes die een lus zouden maken, uitgeschakeld. Dodona tekent de poorten met de gebogen symbolen (Amerikaans, ANSI), niet met de rechthoekige. Schermlezers kondigen elke toegevoegde of verwijderde poort aan. Met `gate_names: false` lezen ze bij de knoppen en in de lijst de vorm van elke poort in woorden voor.
+
+De vraag telt als beantwoord zodra de schakeling een poort of een verbonden uitgang heeft, maar de teller van beantwoorde vragen in het indienpaneel telt haar pas mee als elke uitgang een waarde krijgt.
+
+```yaml
+version: 1
+type: logic-circuit
+id: alarm
+points: 2
+prompt:
+  en: Draw a circuit for Q = A AND NOT (B OR C). Use as few gates as possible.
+  nl: Teken een schakeling voor Q = A AND NOT (B OR C). Gebruik zo weinig mogelijk poorten.
+inputs: [A, B, C]
+outputs: [Q]
+gates: [and, or, not]
+grading:
+  outputs:
+    Q: A and not (B or C)
+  max_gates: 3
+```
+
+Een vraag met twee uitgangen en alle poorten, waarbij de knoppen enkel de vorm tonen:
+
+```yaml
+version: 1
+type: logic-circuit
+id: half-adder
+points: 2
+prompt:
+  en: Build a half adder. It adds A and B, with the sum on S and the carry on C.
+  nl: Bouw een halve opteller. Die telt A en B op, met de som op S en de overdracht op C.
+inputs: [A, B]
+outputs: [S, C]
+gates: [and, or, not, nand, nor, xor, xnor]
+gate_names: false
+grading:
+  outputs:
+    S: A xor B
+    C: A and B
+```
+
 ## Antwoorden controleren
 
 Elke automatisch beoordeelde vraag heeft een knop `Controleer`, open vragen niet. Wie niet kan indienen, zoals een bezoeker, ziet die knop niet.
@@ -341,7 +420,7 @@ De score is de som van de scores die elke automatisch beoordeelde vraag toekent.
 ::: warning Hertesten beoordeelt elk antwoord opnieuw
 Wanneer je een oplossing hertest, wordt elk bewaard antwoord opnieuw beoordeeld aan de hand van de huidige widgetbestanden. De antwoorden zelf worden nooit herschreven.
 
-- Een vraag die na het indienen toegevoegd is, telt als onbeantwoord, waardoor de oplossing `Onvolledig` wordt. Hetzelfde geldt voor een antwoord dat niet meer bij zijn vraag past, bijvoorbeeld een antwoord dat een optie selecteert die je verwijderd hebt, een volgorde van voor je een item toevoegde, of een Parsons-programma met een blok dat je aangepast of verwijderd hebt. Een open plek die je aan een invultekst of invultabel toevoegt, telt als leeg, waardoor een antwoord dat `Correct` was `Fout` wordt, met gedeeltelijke punten.
+- Een vraag die na het indienen toegevoegd is, telt als onbeantwoord, waardoor de oplossing `Onvolledig` wordt. Hetzelfde geldt voor een antwoord dat niet meer bij zijn vraag past, bijvoorbeeld een antwoord dat een optie selecteert die je verwijderd hebt, een volgorde van voor je een item toevoegde, of een Parsons-programma met een blok dat je aangepast of verwijderd hebt. Een open plek die je aan een invultekst of invultabel toevoegt, telt als leeg, waardoor een antwoord dat `Correct` was `Fout` wordt, met gedeeltelijke punten. Een uitgang die je aan een logische schakeling toevoegt, telt als niet verbonden, waardoor een antwoord dat `Correct` was `Fout` wordt, met 0 punten.
 - Een vraag die verwijderd is valt weg uit het resultaat.
 
 Een foute aanpassing gevolgd door hertesten verandert dus de resultaten. Draai de commit terug en hertest opnieuw om ze te herstellen.
@@ -360,6 +439,7 @@ Een oefening krijgt ook deze controles, per taal van de beschrijving:
 - bij een invultekst: de tekst heeft geen open plekken, of een open plek komt er meer dan eens in voor; de teksten van de talen bevatten niet dezelfde open plekken; een open plek heeft geen aanvaarde antwoorden in `grading.blanks`, of `grading.blanks` heeft antwoorden voor een open plek die niet bestaat; de woordenbank van een taal bevat geen enkel aanvaard antwoord van een open plek; in een tekst, woordenbank of map van antwoorden ontbreekt een taal van de beschrijving;
 - bij een invultabel: de tabel heeft geen open plekken; dezelfde open plek staat in meer dan één cel; een rij heeft een ander aantal cellen dan er kolommen zijn; een open plek heeft geen aanvaarde antwoorden in `grading.blanks`, of `grading.blanks` heeft antwoorden voor een open plek die niet bestaat; in een kolomkop, cel of map van antwoorden ontbreekt een taal van de beschrijving;
 - bij een Parsons-probleem: `grading.solution` heeft minder dan twee blokken; de inspringing van een blok is geen veelvoud van vier spaties; een blok springt meer dan 20 niveaus in;
+- bij een logische schakeling: een naam komt meer dan eens voor in `inputs` en `outputs` samen, of is de naam van een operator; een uitgang heeft geen formule in `grading.outputs`, of `grading.outputs` heeft een formule voor een uitgang die niet bestaat; een formule is niet leesbaar, stopt te vroeg of heeft haakjes nodig; in de `prompt` ontbreekt een taal van de beschrijving;
 - automatisch beoordeelde vragen op één beschrijving die samen meer dan `999.99` punten waard zijn.
 
 ## Voorbeeld

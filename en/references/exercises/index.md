@@ -29,9 +29,9 @@ The description must be written in Markdown (`description.<lang>.md`): an HTML d
 
 The fields every widget file has are described under [widget files](/en/references/exercise-description/widgets#widget-files). A question adds the fields below.
 
-- **`points`** (number, optional): the points the question is worth, at least `0`, in steps of `0.01`. The default is `1`. Only a question that is graded automatically (multiple choice, ordering, fill-in text, fill-in table and Parsons problem) uses it. The graded questions of one description are worth at most `999.99` points together.
-- **`grading`** (object, required for automatically graded questions): the data used to grade the question, for example the correct options. It is not sent with the page, except for the code of the blocks of a [Parsons problem](#parsons-problem). After a hand-in, the student receives only the verdict and the points of each question and, for multiple choice, the feedback of the options they selected.
-- the fields of the type, see [Open question](#open-question), [Multiple choice](#multiple-choice), [Ordering](#ordering), [Fill-in text](#fill-in-text), [Fill-in table](#fill-in-table) and [Parsons problem](#parsons-problem).
+- **`points`** (number, optional): the points the question is worth, at least `0`, in steps of `0.01`. The default is `1`. Only a question that is graded automatically (multiple choice, ordering, fill-in text, fill-in table, Parsons problem and logic circuit) uses it. The graded questions of one description are worth at most `999.99` points together.
+- **`grading`** (object, required for automatically graded questions): the data used to grade the question, for example the correct options. It is not sent with the page, except for the code of the blocks of a [Parsons problem](#parsons-problem). After a hand-in, the student receives only the verdict and the points of each question, with two additions. For multiple choice, they also receive the feedback of the options they selected. For a logic circuit that works but has more gates than `max_gates`, they also receive a message that it can be built with fewer gates.
+- the fields of the type, see [Open question](#open-question), [Multiple choice](#multiple-choice), [Ordering](#ordering), [Fill-in text](#fill-in-text), [Fill-in table](#fill-in-table), [Parsons problem](#parsons-problem) and [Logic circuit](#logic-circuit).
 
 Texts can be given per language, as described under [texts per language](/en/references/exercise-description/widgets#texts-per-language). In an exercise a missing language makes the exercise not valid; on other activities it is only reported.
 
@@ -40,6 +40,8 @@ Texts can be given per language, as described under [texts per language](/en/ref
 Do not rename a widget id, an option id, an item id or a blank id after students have handed in. The answers stay stored as they were handed in. At the next retest, a question whose id changed counts as unanswered. So does an answer that selected a renamed option or holds a renamed item or blank. The hand-in then becomes `Incomplete` (see [Changing questions after hand-ins](#changing-questions-after-hand-ins)).
 
 The blocks of a [Parsons problem](#parsons-problem) have no ids, but if you edit the code of a block or remove a block, earlier answers that used that block count as unanswered at the next retest. If you reorder or re-indent the solution, or add a block, they stay answered and are graded again.
+
+In a [logic circuit](#logic-circuit), if you rename or remove an input, or remove a gate from `gates`, earlier answers that use it count as unanswered at the next retest. If you rename or remove an output, every earlier answer counts as unanswered, because every answer contains all outputs. A student with such an answer starts again from an empty circuit. If you add a name to `inputs` or a gate to `gates`, earlier answers stay answered.
 
 ::: warning The answer key of a public repository is public
 The `grading` section is hidden from students in Dodona, but it is part of your repository. If the repository is public, everyone can read the correct answers on GitHub.
@@ -306,6 +308,83 @@ grading:
     print(average([3, 4, 5]))
 ```
 
+## Logic circuit
+
+`type: logic-circuit`. A student builds a circuit from logic gates. Dodona simulates the circuit to grade the answer.
+
+- **`prompt`** (text, required): the question.
+- **`inputs`** and **`outputs`** (lists, required, 1 to 6 names each): the names of the inputs and outputs of the circuit. They follow the same pattern as widget ids, and upper and lower case differ (`A` is not `a`). A name occurs only once over both lists and cannot be the name of an operator (`and`, `Or`, ...).
+- **`gates`** (list, required, at least 1): the gates on offer, each listed once and in lower case: `and`, `or`, `not`, `nand`, `nor`, `xor`, `xnor`. The buttons follow the order of this list. NOT has one input, every other gate has exactly two. The constants 0 and 1 are not available.
+- **`gate_names`** (boolean, optional, default `true`): with `false`, the buttons show only the shape of a gate, and the gates in the circuit are called "Gate 1", "Gate 2" and so on instead of "AND 1". In that case, offer more kinds of gates than needed, otherwise the buttons give away which gates to use. The shapes are always visible, so the question cannot test whether students can draw them.
+- **`grading.outputs`** (map, required): a formula for every output, for example `Q: A and not (B or C)`.
+- **`grading.max_gates`** (whole number from 1 to 50, optional): the largest number of gates a correct circuit may have.
+
+In a formula, the names of these seven gates are the operators, in upper or lower case. Dodona has its own rules for their order:
+
+- NOT always goes first, and AND goes before OR: `not A and B or C` means `((not A) and B) or C`.
+- Every other mix of operators needs parentheses: `A xor B and C` is reported.
+- AND, OR and XOR can be repeated: `A xor B xor C`.
+- A repeated NAND, NOR or XNOR needs parentheses: `(A nand B) nand C`. Without them, `A nand B nand C` could also be read as one NAND gate with three inputs, which gives a different result.
+
+Other notations can differ: VHDL, for example, also requires parentheses in `A and B or C`.
+
+::: warning Write operators as words
+Symbols such as `!`, `&` and `+` are reported, with one exception: YAML drops a `!` followed by a space at the start of a formula. Dodona then reads `Q: ! A and B` as `A and B`, without a warning.
+:::
+
+Grading is all or nothing. Dodona compares the truth table of the circuit with that of the formulas. If they are equal, the circuit earns the `points` of the question, however it is built. An output that is not fully connected is wrong.
+
+Use `max_gates` when the size of the circuit counts. Students do not see this limit, so say in the prompt that size counts. Gates that no output depends on, directly or through other gates, are not counted. A circuit that works but has too many gates is `Wrong` with 0 points, and the student sees the message "Your circuit works, but it can be built with fewer gates." Without `max_gates`, the size does not matter, but a circuit holds at most 50 gates.
+
+Students never see which output or gate is wrong.
+
+::: warning Solve the question yourself
+Dodona does not check whether a correct circuit is possible with the gates on offer and `max_gates`. So solve the question once yourself in the preview.
+:::
+
+Students see a button for each gate on offer, a drawing of the circuit and, under it, the list `Connections`. This list has a dropdown for every input of a gate and every output of the circuit, to choose where it gets its value. With the mouse, students can also connect two points in the drawing by clicking them. With the keyboard, they can do everything through the buttons and the dropdowns.
+
+Dodona places the gates, so students do not drag them. A circuit cannot contain a loop: choices in a dropdown that would make one are disabled. The gates have the curved (American, ANSI) symbols, not the rectangular ones. Screen readers announce each added or removed gate. With `gate_names: false`, they read out the shape of each gate in words, on the buttons and in the list.
+
+The question counts as answered once the circuit has a gate or a connected output, but the count of answered questions in the hand-in panel only includes it when every output gets a value.
+
+```yaml
+version: 1
+type: logic-circuit
+id: alarm
+points: 2
+prompt:
+  en: Draw a circuit for Q = A AND NOT (B OR C). Use as few gates as possible.
+  nl: Teken een schakeling voor Q = A AND NOT (B OR C). Gebruik zo weinig mogelijk poorten.
+inputs: [A, B, C]
+outputs: [Q]
+gates: [and, or, not]
+grading:
+  outputs:
+    Q: A and not (B or C)
+  max_gates: 3
+```
+
+Two outputs, with all gates on offer as shapes only:
+
+```yaml
+version: 1
+type: logic-circuit
+id: half-adder
+points: 2
+prompt:
+  en: Build a half adder. It adds A and B, with the sum on S and the carry on C.
+  nl: Bouw een halve opteller. Die telt A en B op, met de som op S en de overdracht op C.
+inputs: [A, B]
+outputs: [S, C]
+gates: [and, or, not, nand, nor, xor, xnor]
+gate_names: false
+grading:
+  outputs:
+    S: A xor B
+    C: A and B
+```
+
 ## Checking answers
 
 Every automatically graded question has a `Check` button; open questions have none. Visitors and others who cannot submit do not see it.
@@ -341,7 +420,7 @@ The score is the sum of the scores awarded by each automatically graded question
 ::: warning A retest grades every answer again
 When a hand-in is retested, every stored answer is graded again against the current widget files. The answers themselves are never rewritten.
 
-- A question that was added since the hand-in counts as unanswered, so the hand-in becomes `Incomplete`. The same goes for an answer that no longer fits its question, for example one that selects an option you removed, an order from before you added an item, or a Parsons program with a block that you edited or removed. A blank you add to a fill-in text or a fill-in table counts as empty, so an answer that was `Correct` becomes `Wrong` with partial points.
+- A question that was added since the hand-in counts as unanswered, so the hand-in becomes `Incomplete`. The same goes for an answer that no longer fits its question, for example one that selects an option you removed, an order from before you added an item, or a Parsons program with a block that you edited or removed. A blank you add to a fill-in text or a fill-in table counts as empty, so an answer that was `Correct` becomes `Wrong` with partial points. An output you add to a logic circuit counts as not connected, so an answer that was `Correct` becomes `Wrong` with 0 points.
 - A question that was removed drops out of the result.
 
 A wrong edit followed by a retest therefore changes grades. Reverting the commit and retesting again restores them.
@@ -360,6 +439,7 @@ An exercise also gets these checks, per description language:
 - in a fill-in text: the text has no blanks, or a blank occurs more than once in it; the texts of the languages do not hold the same blanks; a blank has no accepted answers in `grading.blanks`, or `grading.blanks` has answers for a blank that does not exist; the word bank of a language holds none of the accepted answers of a blank; a text, word bank or answer map lacks a language of the description;
 - in a fill-in table: the table has no blank cells; the same blank is in more than one cell; a row has a different number of cells than there are columns; a blank has no accepted answers in `grading.blanks`, or `grading.blanks` has answers for a blank that does not exist; a column header, cell or answer map lacks a language of the description;
 - in a Parsons problem: `grading.solution` has fewer than two blocks; the indentation of a block is not a multiple of four spaces; a block is indented more than 20 levels;
+- in a logic circuit: a name occurs more than once in `inputs` and `outputs`, or is the name of an operator; an output has no formula in `grading.outputs`, or `grading.outputs` has a formula for an output that does not exist; a formula cannot be read, stops too early or needs parentheses; the `prompt` lacks a language of the description;
 - graded questions on one description that are worth more than `999.99` points together.
 
 ## Example
