@@ -69,3 +69,16 @@ data = res.read()
 conn.close()
 print(data)
 ```
+
+### Getting all results of a long list
+
+Most lists are split into pages of 20 results, so a single request does not always give you everything. Add `per_page` to the URL to get more results per page (at most 100), and `page` to choose the page, for example [dodona.be/activities.json?per_page=50&page=2](https://dodona.be/activities.json?per_page=50&page=2).
+
+The headers of the response tell you which page you received:
+
+- `link`: the URLs of other pages. As long as there is a URL marked `rel="next"`, there are more results.
+- `current-page`: the number of this page.
+- `page-limit`: the maximum number of results per page.
+- `total-count` and `total-pages`: the total number of results and pages. Some long lists, such as your submissions, do not have these two headers, because counting everything would be too slow.
+
+To get the full list, keep requesting the `next` URL until there is none left. The activities of a series are an exception: without `per_page`, you get all of them at once.
