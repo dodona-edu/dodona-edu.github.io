@@ -31,7 +31,7 @@ Met de knop `Gebruikerslijst downloaden` boven de tabel kan je de gebruikerslijs
 ### Gebruiker zoeken
 
 Gebruik de zoekbalk bovenaan het gebruikersoverzicht om te zoeken naar specifieke gebruikers op basis van een gebruikersnaam, een naam of een e-mailadres.
-Met de dropdowns `Gebruikerlabels` en `Onderwijsinstelling` onder de zoekbalk kan je de lijst filteren op gebruikerslabel of onderwijsinstelling.
+Met de dropdowns `Gebruikerslabels` en `Onderwijsinstelling` onder de zoekbalk kan je de lijst filteren op gebruikerslabel of onderwijsinstelling.
 Verschillende filters kunnen tegelijkertijd actief zijn.
 
 ![Gebruikersoverzicht gefilterd op een gebruikerslabel en een onderwijsinstelling, met twee actieve filterchips boven de tabel](./users-filtered-nl.png)
@@ -48,7 +48,7 @@ Het grijze gedeelte stelt de oefeningen voor waar de gebruiker nog **niet aan be
 ### Labels
 
 Je kan labels toekennen aan cursusgebruikers, bijvoorbeeld om ze te groeperen per klas.
-De labels van elke gebruiker staan in de kolom `Labels` van het gebruikersoverzicht, en je kan erop filteren met de dropdown `Gebruikerlabels`.
+De labels van elke gebruiker staan in de kolom `Labels` van het gebruikersoverzicht, en je kan erop filteren met de dropdown `Gebruikerslabels`.
 Om de labels van één gebruiker aan te passen, open je diens cursusoverzichtspagina en klik je op `Labels bewerken`.
 Om de labels van veel gebruikers tegelijk aan te passen, klik je op `Alle labels bewerken` boven het gebruikersoverzicht: je downloadt de gebruikerslijst als CSV-bestand, past de kolom met labels aan (meerdere labels scheid je met puntkomma's) en laadt het aangepaste bestand terug op.
 

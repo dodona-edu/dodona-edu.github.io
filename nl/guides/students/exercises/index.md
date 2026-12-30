@@ -73,7 +73,7 @@ Nadat je op `Indienen` geklikt hebt, wordt je oplossing in een wachtrij geplaats
 
 ![Indienpaneel dat de feedback voor een correcte oplossing toont, met de statusbalk en de knop Deze oplossing bewerken](./handin-feedback-nl.png)
 
-Het beoordelen loopt gewoon door terwijl je naar iets anders kijkt. Open je een eerdere oplossing in de indiengeschiedenis, of klik je op `Bewerken en herindienen`, terwijl je laatste oplossing nog beoordeeld wordt, dan blijft het paneel tonen wat je geopend hebt. Bovenaan het indienpaneel verschijnt dan de melding `Nieuw resultaat!` met de status van je nieuwe oplossing; klik in die melding op `Bekijk resultaat` om de feedback ervan te openen. De melding verdwijnt zodra je het resultaat opent of een nieuwe oplossing indient.
+Het beoordelen loopt gewoon door terwijl je naar iets anders kijkt. Open je een eerdere oplossing in de indieningsgeschiedenis, of klik je op `Bewerken en herindienen`, terwijl je laatste oplossing nog beoordeeld wordt, dan blijft het paneel tonen wat je geopend hebt. Bovenaan het indienpaneel verschijnt dan de melding `Nieuw resultaat!` met de status van je nieuwe oplossing; klik in die melding op `Bekijk resultaat` om de feedback ervan te openen. De melding verdwijnt zodra je het resultaat opent of een nieuwe oplossing indient.
 
 ![Indienpaneel met een eerdere correcte oplossing, met de melding Nieuw resultaat! en de knop Bekijk resultaat boven de feedback](./handin-result-notice-nl.png)
 
@@ -87,9 +87,9 @@ Als je terugkeert naar een oefening waarvoor je al eerder hebt ingediend, dan be
 
 Je kan op Dodona op verschillende manieren naar je ingediende oplossingen navigeren. Voor elke manier zullen de oplossingen door Dodona op een andere manier gegroepeerd worden. Hieronder volgen de twee belangrijkste manieren:
 
-- Je kan al jouw oplossingen van één oefening bekijken in de *indiengeschiedenis* van die oefening: klik op de knop met je aantal ingediende oplossingen (bijvoorbeeld `2 oplossingen`) in de rechterbovenhoek van het indienpaneel. De oplossingen worden opgelijst in omgekeerde chronologische volgorde (meest recente bovenaan), met voor elke oplossing haar nummer, status, een korte samenvatting van de [feedback](../feedback/) en het tijdstip van indienen. Vóór elke oplossing staat ook een [icoontje](../feedback/#mogelijke-statussen) dat overeenkomt met haar status. Klik op een oplossing om haar feedback in het indienpaneel te bekijken.
+- Je kan al jouw oplossingen van één oefening bekijken in de *indieningsgeschiedenis* van die oefening: klik op de knop met je aantal ingediende oplossingen (bijvoorbeeld `2 oplossingen`) in de rechterbovenhoek van het indienpaneel. De oplossingen worden opgelijst in omgekeerde chronologische volgorde (meest recente bovenaan), met voor elke oplossing haar nummer, status, een korte samenvatting van de [feedback](../feedback/) en het tijdstip van indienen. Vóór elke oplossing staat ook een [icoontje](../feedback/#mogelijke-statussen) dat overeenkomt met haar status. Klik op een oplossing om haar feedback in het indienpaneel te bekijken.
 
-![Geopende indiengeschiedenis met een lijst van oplossingen en hun statussen](./submission-history-nl.png)
+![Geopende indieningsgeschiedenis met een lijst van oplossingen en hun statussen](./submission-history-nl.png)
 
 - Je kan alle oplossingen die je ooit hebt ingediend zien door in het gebruikersmenu in de navigatiebalk op `Mijn oplossingen` te klikken.
 

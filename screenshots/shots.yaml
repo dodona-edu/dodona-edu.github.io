@@ -47,7 +47,7 @@ shots:
     page: guides/teachers/user-management
     file: users-overview
     url: /{locale}/courses/11/members/
-    state: [course11-naming, course11-labels]
+    state: [course11-naming, course11-labels, course11-pending]
     crop:
       selector: '#main-container .card'
     must_show:
@@ -61,7 +61,7 @@ shots:
     page: guides/teachers/user-management
     file: users-filtered
     url: /{locale}/courses/11/members/
-    state: [course11-naming, course11-labels]
+    state: [course11-naming, course11-labels, course11-pending]
     hook: hooks/user-management.mjs
     crop:
       selector: '#main-container .card'
@@ -312,7 +312,7 @@ shots:
     url: /{locale}/exports/series/54
     state: [course11-naming]
     crop:
-      selector: '#choose-panel'
+      selector: 'd-export-selection [data-step="choose"]'
     must_show:
       - header checkbox, both exercise rows, Next step button
 
@@ -323,7 +323,7 @@ shots:
     state: [course11-naming]
     hook: hooks/series-export.mjs
     crop:
-      selector: '#choose-options-panel'
+      selector: 'd-export-selection [data-step="options"]'
     must_show:
       - What should the export contain? group with its three options (code and summary preselected)
       - Start export button
@@ -335,7 +335,7 @@ shots:
     state: [course11-naming]
     hook: hooks/series-export.mjs
     crop:
-      selector: '#downloading-panel'
+      selector: 'd-export-selection [data-step="downloading"]'
     must_show:
       - the started/preparing download message
 
