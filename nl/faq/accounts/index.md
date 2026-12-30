@@ -40,6 +40,27 @@ Dodona krijgt automatisch je naam en e-mailadres van de inlogprovider (bv. Smart
 
 Alle deadlines op Dodona worden weergegeven in je lokale tijd. Hiervoor moet Dodona een tijdzone aan je account koppelen. Als we detecteren dat de tijdzone van je toestel afwijkt van de tijdzone van je account, geven we een waarschuwing die beide tijdzones vermeldt. Klik op de knop `Schakel over naar ...` in de waarschuwing om de tijdzone van je toestel te gebruiken, of kies een andere tijdzone in je [accountinstellingen](https://dodona.be/nl/profile). Meer uitleg vind je bij [instellen van persoonlijke voorkeuren](/nl/guides/students/login-and-settings/#instellen-van-persoonlijke-voorkeuren).
 
+## Hoelang blijf ik aangemeld?
+
+Je blijft aangemeld zolang je Dodona blijft gebruiken. Bezoek je Dodona 30 dagen lang niet in een browser, dan word je in die browser automatisch afgemeld en moet je je de volgende keer opnieuw aanmelden.
+
+Gebruik je Dodona op een gedeelde computer, meld je dan altijd af als je klaar bent: klik op `Afmelden` in het gebruikersmenu rechtsboven op de pagina.
+
+## Hoe meld ik me af op een ander toestel?
+
+Ben je vergeten je af te melden op een computer op school of ben je je laptop kwijt? Je kan je daar afmelden vanaf elk ander toestel:
+
+1. Ga naar je [profielpagina](https://dodona.be/nl/profile) en klik op `Actieve sessies` in de kaart `Aanmelden en beveiliging`. Je ziet een lijst van alle browsers waarin je aangemeld bent bij Dodona, met de datum waarop je je aanmeldde en je laatste bezoek.
+  ![Lijst met actieve sessies, met bovenaan de huidige browser en een knop Afmelden naast de andere browsers](./active-sessions-nl.png)
+
+2. Klik op `Afmelden` naast de browser die je wil afmelden. Wil je je afmelden in alle browsers behalve de browser die je nu gebruikt, klik dan op `Overal elders afmelden`.
+
+Een gesloten browser kan tot 30 dagen in de lijst blijven staan. Het is dus mogelijk dat je meer browsers ziet dan je verwacht.
+
+::: warning Zie je een browser die je niet herkent?
+Klik op `Overal elders afmelden`. Heb je [API tokens](/nl/faq/api-tokens/), kies dan in het venster dat opent ook de optie om ze in te trekken, want ze blijven werken nadat je je afmeldt. Wijzig daarna het wachtwoord van de account waarmee je je aanmeldt bij Dodona, zoals je schoolaccount. Anders kan iemand die dat wachtwoord kent, zich gewoon opnieuw aanmelden.
+:::
+
 ## Hoe krijg ik lesgeversrechten? <Badge type="tip" text="lesgever" />
 
 Nieuwe accounts zijn standaard studentenaccounts. Je hebt lesgeversrechten nodig om zelf cursussen en oefeningen te kunnen aanmaken. Je kan ze gratis aanvragen: meld je aan en vul het [aanvraagformulier voor lesgeversrechten](https://dodona.be/nl/rights_requests/new) in. Het formulier vraagt waarom je lesgeversrechten nodig hebt, wat informatie over je onderwijsinstelling en iets over jezelf (je rol en hoe je Dodona kent).

@@ -591,10 +591,10 @@ shots:
 # hooks/faq-lib.mjs#gotoAnnotatedSubmission). None of shots 1-17's hooks have been run
 # against a live dev server -- see the task report for what's verified vs. best-effort.
 #
-# Shots 18-21 (faq/api-tokens, faq/featured-courses) are already captured and placed
-# at the paths below by a proven scratch script; their hooks here reproduce that same
-# script for a future re-run, they weren't used to produce the files currently in the
-# repo.
+# my-profile (faq/api-tokens) and course-copy (faq/featured-courses) are already captured
+# and placed at the paths below by a proven scratch script; their hooks here reproduce
+# that same script for a future re-run, they weren't used to produce the files currently
+# in the repo.
 
 defaults:
   viewport: { width: 1440, height: 1400 }
@@ -876,9 +876,7 @@ shots:
     # Pair: NL "Je leraar", "Reageer...".
 
   # ---------------------------------------------------------------------------------
-  # faq/api-tokens + faq/featured-courses (shots 18-21) -- already captured; entries
-  # below reproduce the proven scratch script for a future re-run, matching the files
-  # already placed at these paths.
+  # faq/api-tokens + faq/accounts + faq/featured-courses
   # ---------------------------------------------------------------------------------
 
   - id: my-profile
@@ -895,34 +893,72 @@ shots:
       - My profile entry
     # Pair: NL "Mijn profiel".
 
+  - id: sign-in-and-security
+    page: faq/api-tokens
+    file: sign-in-and-security
+    url: /{locale}/users/5/
+    user: 5 # Sofie
+    state: [faq-sign-in-and-security]
+    hook: hooks/faq-security-card.mjs
+    crop:
+      selector: '[data-shot="security-card"]'
+    must_show:
+      - Active sessions, API tokens and Sign-in methods rows, each with a chevron
+
   - id: create-new-token
     page: faq/api-tokens
     file: create-new-token
-    url: http://dodona.localhost:3000/{locale}/profile
+    url: /{locale}/users/5/security/
     user: 5 # Sofie
-    state: [faq-clean-tokens]
+    state: [faq-sign-in-and-security]
     hook: hooks/faq-create-new-token.mjs
     crop:
-      selector: '[data-shot="api-tokens-card"]'
+      selector: '.modal.show .modal-content'
     must_show:
-      - '"Add token" label'
       - filled description "pycharm"
-      - '"+" button'
+      - '"Valid for" set to 1 year, with the last valid day below it'
+      - '"Create token" button'
 
   - id: token-generated
     page: faq/api-tokens
     file: token-generated
-    url: http://dodona.localhost:3000/{locale}/profile
+    url: /{locale}/users/5/security/
     user: 5 # Sofie
-    state: [faq-clean-tokens]
+    state: [faq-sign-in-and-security]
     hook: hooks/faq-token-generated.mjs
     crop:
-      selector: '#fresh-token'
+      selector: '.modal.show .modal-content'
     must_show:
       - token value with copy-to-clipboard affordance
-    # Undo: delete the "pycharm" token via its trash icon after both locale shots --
-    # the hook only cleans up the OTHER pass's stray token, not its own; see
-    # hooks/faq-token-form.mjs.
+      - the warning that you can't see the token again
+    # This creates a real token on the dev server; the teardown removes it.
+
+  - id: api-tokens
+    page: faq/api-tokens
+    file: api-tokens
+    url: /{locale}/users/5/security/
+    user: 5 # Sofie
+    state: [faq-sign-in-and-security]
+    hook: hooks/faq-security-page.mjs
+    crop:
+      selector: '#api-tokens'
+    must_show:
+      - a valid token and an expired one with its badge
+      - no "Seeded token" row and no "pycharm" row
+
+  - id: active-sessions
+    page: faq/accounts
+    file: active-sessions
+    url: /{locale}/users/5/security/
+    user: 5 # Sofie
+    state: [faq-sign-in-and-security]
+    hook: hooks/faq-security-page.mjs
+    crop:
+      selector: '#active-sessions'
+    must_show:
+      - the current browser first, with the "This browser" badge
+      - two other browsers, each with a "Sign out" button
+      - '"Sign out everywhere else" button'
 
   - id: course-copy
     page: faq/featured-courses
@@ -1186,6 +1222,7 @@ shots:
     # in using this link" token block the manifest warned about (source of the
     # Feb-2025 leak) doesn't exist in the current app -- grepped app/ for
     # token_sign_in/"created manually", zero hits. Feature has been removed since.
+    state: [faq-sign-in-and-security]
     hook: hooks/students-interact.mjs
     highlight:
       # The generic href selector also matches the (hidden, off-by-default) time-zone
@@ -1197,6 +1234,7 @@ shots:
     must_show:
       - personal info + "Your timezone is set to Brussels." line
       - Edit button highlighted
+      - '"Sign-in and security" card'
       - no token sign-in URL visible
 
   - id: profile-timezone

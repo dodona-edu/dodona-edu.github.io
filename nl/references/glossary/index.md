@@ -14,7 +14,7 @@ Alles in een cursus waaraan je kan werken: een [oefening](#oefening) of een [lee
 
 ## API token
 
-Een geheime code waarmee een externe toepassing of een script namens jou toegang krijgt tot Dodona, zonder je wachtwoord te kennen. Je kan een API token aanmaken in je profielinstellingen. Zie de [FAQ over API tokens](/nl/faq/api-tokens/).
+Een geheime code waarmee een externe toepassing of een script namens jou toegang krijgt tot Dodona, zonder je wachtwoord te kennen. Het is maximaal één jaar geldig. Je kan een API token aanmaken op de pagina `Aanmelden en beveiliging` van je profiel. Zie de [FAQ over API tokens](/nl/faq/api-tokens/).
 
 ## Cursus
 

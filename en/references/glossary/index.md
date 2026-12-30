@@ -18,7 +18,7 @@ A comment attached to the code of a [submission](#submission), usually to a spec
 
 ## API token
 
-A secret code that lets an external application or script access Dodona on your behalf, without needing your password. You can create one in your profile settings. See the [FAQ about API tokens](/en/faq/api-tokens/).
+A secret code that lets an external application or script access Dodona on your behalf, without needing your password. It is valid for at most one year. You can create one on the `Sign-in and security` page of your profile. See the [FAQ about API tokens](/en/faq/api-tokens/).
 
 ## Course
 

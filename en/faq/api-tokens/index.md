@@ -14,18 +14,42 @@ An API token is a unique identifier that allows external applications to interac
 
 Follow the steps below to create an API token on Dodona:
 
-1. **Go to your profile page**: Navigate to your profile page by clicking on the appropriate link in the drop down menu. You can also go directly to [dodona.be/profile](https://dodona.be/en/profile).
-  ![My Profile](./my-profile-en.png)
+1. **Go to your profile page**: Click on `My profile` in the user menu at the top right of the page. You can also go directly to [dodona.be/profile](https://dodona.be/en/profile).
+  ![Open user menu with the My profile item at the top](./my-profile-en.png)
 
-2. **Generate a new token**: Once you're on your profile page, scroll to the middle of the page and click the `+` button to generate a new token. You will need to enter a description for your token (e.g. "pycharm"). This description will help you identify the purpose of the token in the future.
-  ![Create a token](./create-new-token-en.png)
+2. **Open your API tokens**: Click on `API tokens` in the `Sign-in and security` card.
+  ![Sign-in and security card on the profile page, with links to the active sessions, the API tokens and the sign-in methods](./sign-in-and-security-en.png)
 
-3. **Copy the token**: Once the token is generated, copy and paste it into the authentication dialog of the application you want to authorise, e.g. the PyCharm plugin or the VS Code extension.
-  ![Token generated](./token-generated-en.png)
+3. **Create a new token**: Click the `New token` button. Enter a description for your token (e.g. "pycharm"), which will help you recognise it later. Then choose how long the token is valid: 30 days, 90 days or 1 year. Finally, click `Create token`.
+  ![Dialog to create an API token, with a description and how long the token is valid](./create-new-token-en.png)
+
+4. **Copy the token**: Copy the token right away and paste it into the application you want to authorise, e.g. the PyCharm plugin or the VS Code extension. You can't view the token again after you close this window.
+  ![Dialog that shows the new token once, with a button to copy it](./token-generated-en.png)
 
 ::: tip
-Please note that for security reasons you will not be able to view the tokens on Dodona after creation. However, you can see a list of all your active tokens. You can delete a token at any time and it will stop working immediately.
+Create a separate token for each application. If you no longer use an application, you can then click `Revoke` next to its token without affecting the others. A revoked token stops working immediately.
 :::
+
+## How long does an API token stay valid?
+
+An API token is valid for at most one year. You choose the duration when you create the token, and you can't extend it afterwards. The list of your API tokens shows until when each token is valid and when it was last used.
+
+![List of API tokens, one of which has expired](./api-tokens-en.png)
+
+After its last day, the token is marked as `Expired` and the applications that use it lose access to Dodona. In that case, [create a new token](#my-api-token-no-longer-works-what-should-i-do).
+
+::: info Tokens from before 30 December 2026
+API tokens used to stay valid forever. Tokens that were created before 30 December 2026 were given an end date as well: they are valid until 31 July 2027 if you used Dodona between 1 September and 30 December 2026. All other tokens have expired.
+:::
+
+## My API token no longer works, what should I do?
+
+Your token has probably expired or been revoked. You can check this in the [list of your API tokens](#how-long-does-an-api-token-stay-valid): an expired token is marked as `Expired`, and a revoked token is no longer in the list. You can't renew an expired token or restore a revoked one, but you can easily replace it:
+
+1. [Create a new API token](#how-do-i-create-an-api-token). You can reuse the description of the old token. If that token has expired, the new one replaces it in the list.
+2. Replace the old token with the new one in your application. The page about IDE plugins explains how to do this in [PyCharm](/en/faq/ide-plugins/#the-pycharm-plugin-no-longer-accepts-my-api-token-what-should-i-do) and in [VS Code](/en/faq/ide-plugins/#the-vs-code-extension-no-longer-accepts-my-api-token-what-should-i-do).
+
+If you use the token in your own script, you can recognise a token that no longer works by the status code `401 Unauthorized` in the response from Dodona.
 
 ## How can I use the Dodona API?
 
