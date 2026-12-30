@@ -59,8 +59,9 @@ De plugin onthoudt het account dat je bij het eerste gebruik instelde, zelfs als
 Krijg je in PyCharm de melding "Invalid or missing account credentials", dan is je API token waarschijnlijk verlopen of ingetrokken. Vervang het door een nieuw token:
 
 1. [Maak een nieuw API token aan](/nl/faq/api-tokens/#hoe-maak-ik-een-api-token-aan).
-2. Dien je oplossing opnieuw in vanuit PyCharm. De plugin vraagt je dan om je aan te melden bij Dodona.
+2. Dien je oplossing in vanuit PyCharm. De plugin vraagt je dan om je aan te melden bij Dodona.
 3. Plak het nieuwe token in het veld `Token` en klik op `Sign In`.
+4. Dien je oplossing opnieuw in. De plugin doet dit niet automatisch nadat je je aanmeldt.
 
 ## Hoe installeer ik de VS Code-extensie?
 
@@ -103,3 +104,4 @@ Krijg je in VS Code de melding "You have configured an invalid API token", dan i
 1. [Maak een nieuw API token aan](/nl/faq/api-tokens/#hoe-maak-ik-een-api-token-aan).
 2. Klik op `Open Settings` in de melding. Je kan de instellingen ook zelf openen, zoals beschreven in [de installatie-instructies](#hoe-installeer-ik-de-vs-code-extensie).
 3. Vervang het oude token in het tekstvak door het nieuwe.
+4. Dien je oplossing opnieuw in. De extensie doet dit niet automatisch nadat je het token vervangt.

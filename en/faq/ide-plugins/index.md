@@ -59,8 +59,9 @@ The plugin remembers the account you set up the first time you used it, even if 
 If you see the message "Invalid or missing account credentials" in PyCharm, your API token has probably expired or been revoked. Replace it with a new one:
 
 1. [Create a new API token](/en/faq/api-tokens/#how-do-i-create-an-api-token).
-2. Submit your solution again in PyCharm. The plugin will then ask you to sign in to Dodona.
+2. Submit your solution in PyCharm. The plugin will then ask you to sign in to Dodona.
 3. Paste the new token in the `Token` field and click `Sign In`.
+4. Submit your solution again. The plugin doesn't do this for you after you sign in.
 
 ## How do I install the VS Code extension?
 
@@ -103,3 +104,4 @@ If you see the message "You have configured an invalid API token" in VS Code, yo
 1. [Create a new API token](/en/faq/api-tokens/#how-do-i-create-an-api-token).
 2. Click `Open Settings` in the message. You can also open the settings yourself, as described in [the installation instructions](#how-do-i-install-the-vs-code-extension).
 3. Replace the old token in the text box with the new one.
+4. Submit your solution again. The extension doesn't do this for you after you replace the token.

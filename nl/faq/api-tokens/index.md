@@ -44,9 +44,9 @@ Vroeger bleven API tokens altijd geldig. Ook tokens die voor 30 december 2026 aa
 
 ## Mijn API token werkt niet meer, wat moet ik doen?
 
-Waarschijnlijk is je token verlopen of ingetrokken. Je kan dit nakijken in de [lijst met je API tokens](#hoelang-blijft-een-api-token-geldig). Een verlopen token kan je niet verlengen, maar wel eenvoudig vervangen:
+Waarschijnlijk is je token verlopen of ingetrokken. Je kan dit nakijken in de [lijst met je API tokens](#hoelang-blijft-een-api-token-geldig): een verlopen token is gemarkeerd als `Verlopen`, een ingetrokken token staat niet meer in de lijst. Je kan een verlopen token niet verlengen en een ingetrokken token niet herstellen, maar een nieuw token is snel gemaakt:
 
-1. [Maak een nieuw API token aan](#hoe-maak-ik-een-api-token-aan). Je kan de beschrijving van het verlopen token opnieuw gebruiken: het nieuwe token komt dan in de plaats van het oude in de lijst.
+1. [Maak een nieuw API token aan](#hoe-maak-ik-een-api-token-aan). Je kan de beschrijving van het oude token opnieuw gebruiken. Is dat token verlopen, dan komt het nieuwe in de plaats ervan in de lijst.
 2. Vervang het oude token door het nieuwe in je toepassing. Op de pagina over IDE plugins lees je hoe je dit doet in [PyCharm](/nl/faq/ide-plugins/#de-pycharm-plugin-aanvaardt-mijn-api-token-niet-meer-wat-moet-ik-doen) en in [VS Code](/nl/faq/ide-plugins/#de-vs-code-extensie-aanvaardt-mijn-api-token-niet-meer-wat-moet-ik-doen).
 
 Gebruik je het token in een eigen script, dan herken je een token dat niet meer werkt aan de statuscode `401 Unauthorized` in het antwoord van Dodona.

@@ -44,9 +44,9 @@ API tokens used to stay valid forever. Tokens that were created before 30 Decemb
 
 ## My API token no longer works, what should I do?
 
-Your token has probably expired or been revoked. You can check this in the [list of your API tokens](#how-long-does-an-api-token-stay-valid). An expired token can't be renewed, but you can easily replace it:
+Your token has probably expired or been revoked. You can check this in the [list of your API tokens](#how-long-does-an-api-token-stay-valid): an expired token is marked as `Expired`, and a revoked token is no longer in the list. You can't renew an expired token or restore a revoked one, but you can easily replace it:
 
-1. [Create a new API token](#how-do-i-create-an-api-token). You can reuse the description of the expired token: the new token then replaces it in the list.
+1. [Create a new API token](#how-do-i-create-an-api-token). You can reuse the description of the old token. If that token has expired, the new one replaces it in the list.
 2. Replace the old token with the new one in your application. The page about IDE plugins explains how to do this in [PyCharm](/en/faq/ide-plugins/#the-pycharm-plugin-no-longer-accepts-my-api-token-what-should-i-do) and in [VS Code](/en/faq/ide-plugins/#the-vs-code-extension-no-longer-accepts-my-api-token-what-should-i-do).
 
 If you use the token in your own script, you can recognise a token that no longer works by the status code `401 Unauthorized` in the response from Dodona.
