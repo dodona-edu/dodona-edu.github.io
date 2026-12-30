@@ -12,11 +12,15 @@ In deze FAQ-sectie vind je antwoorden op de meest gestelde vragen over het gebru
 - [Ik heb een cursus gemaakt voor mijn studenten, maar slechts een aantal van hen kan deze zien. Wat is er aan de hand?](./accounts/#ik-heb-een-cursus-gemaakt-voor-mijn-studenten-maar-slechts-een-aantal-van-hen-kan-deze-zien-wat-is-er-aan-de-hand)
 - [Mijn naam of e-mailadres is verkeerd, hoe kan ik het veranderen?](./accounts/#mijn-naam-of-e-mailadres-is-verkeerd-hoe-kan-ik-het-veranderen)
 - [Ik krijg een waarschuwing dat mijn tijdzone verkeerd is, wat moet ik doen?](./accounts/#ik-krijg-een-waarschuwing-dat-mijn-tijdzone-verkeerd-is-wat-moet-ik-doen)
+- [Hoelang blijf ik aangemeld?](./accounts/#hoelang-blijf-ik-aangemeld)
+- [Hoe meld ik me af op een ander toestel?](./accounts/#hoe-meld-ik-me-af-op-een-ander-toestel)
 - [Hoe krijg ik lesgeversrechten?](./accounts/#hoe-krijg-ik-lesgeversrechten)
 
 ## API en API tokens
 - [Wat is een API token?](./api-tokens/#wat-is-een-api-token)
 - [Hoe maak ik een API token aan?](./api-tokens/#hoe-maak-ik-een-api-token-aan)
+- [Hoelang blijft een API token geldig?](./api-tokens/#hoelang-blijft-een-api-token-geldig)
+- [Mijn API token werkt niet meer, wat moet ik doen?](./api-tokens/#mijn-api-token-werkt-niet-meer-wat-moet-ik-doen)
 - [Hoe kan ik de Dodona API gebruiken?](./api-tokens/#hoe-kan-ik-de-dodona-api-gebruiken)
 
 ## Cursussen
@@ -28,8 +32,10 @@ In deze FAQ-sectie vind je antwoorden op de meest gestelde vragen over het gebru
 - [Wat is een IDE plugin?](./ide-plugins/#wat-is-een-ide-plugin)
 - [Hoe installeer ik de PyCharm plugin?](./ide-plugins/#hoe-installeer-ik-de-pycharm-plugin)
 - [Hoe kan ik de PyCharm-plugin gebruiken?](./ide-plugins/#hoe-kan-ik-de-pycharm-plugin-gebruiken)
+- [De PyCharm-plugin aanvaardt mijn API token niet meer, wat moet ik doen?](./ide-plugins/#de-pycharm-plugin-aanvaardt-mijn-api-token-niet-meer-wat-moet-ik-doen)
 - [Hoe installeer ik de VS Code-extensie?](./ide-plugins/#hoe-installeer-ik-de-vs-code-extensie)
 - [Hoe kan ik de VS Code-extensie gebruiken?](./ide-plugins/#hoe-kan-ik-de-vs-code-extensie-gebruiken)
+- [De VS Code-extensie aanvaardt mijn API token niet meer, wat moet ik doen?](./ide-plugins/#de-vs-code-extensie-aanvaardt-mijn-api-token-niet-meer-wat-moet-ik-doen)
 
 ## Notificaties
 - [Wanneer krijg ik notificaties?](./notifications/#wanneer-krijg-ik-notificaties)

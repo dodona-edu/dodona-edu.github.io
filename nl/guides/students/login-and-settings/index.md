@@ -79,6 +79,12 @@ Als de tijdzone uit je gebruikersprofiel niet overeenkomt met de tijdzone van je
 
 Klik op de knop `Schakel over naar ...` in de waarschuwing (bijvoorbeeld `Schakel over naar Brussels`) om voortaan de tijdzone van je toestel te gebruiken. De pagina wordt opnieuw geladen en alle tijdstippen worden in je nieuwe tijdzone getoond. Wil je een andere tijdzone, volg dan de link `een andere tijdzone kiezen` in de waarschuwing om je profiel te bewerken. De waarschuwing verdwijnt zodra de tijdzone in je profiel overeenkomt met de tijdzone van je toestel.
 
+## Beheren waar je aangemeld bent
+
+Je blijft aangemeld zolang je Dodona blijft gebruiken. Na 30 dagen zonder bezoek moet je je opnieuw aanmelden. Op de aanmeldpagina staat de methode die je het laatst gebruikte in die browser bovenaan.
+
+De kaart `Aanmelden en beveiliging` op je profielpagina toont in hoeveel browsers je aangemeld bent en hoeveel API tokens je hebt. Klik op `Actieve sessies` om de lijst van die browsers te bekijken en je af te melden in een browser die je niet meer gebruikt, bijvoorbeeld op een computer op school. Hoe je dit doet, lees je in [Hoe meld ik me af op een ander toestel?](/nl/faq/accounts/#hoe-meld-ik-me-af-op-een-ander-toestel)
+
 ## Selecteren van de stijl
 
 Dodona heeft een licht en een donker thema. Open het gebruikersmenu aan de rechterkant van de navigatiebalk en kies `Licht`, `Donker` of `Systeem` onder de titel `Stijl`. Kies je `Systeem` (de standaardinstelling), dan volgt Dodona de voorkeur van je apparaat.

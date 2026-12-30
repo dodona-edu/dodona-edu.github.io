@@ -54,6 +54,14 @@ De plugin onthoudt het account dat je bij het eerste gebruik instelde, zelfs als
 2. Open in PyCharm het menu 'File' en klik op 'Settings...'. Zoek naar 'Dodona' om de instellingen van de plugin te vinden.
 3. Verwijder daar het gekoppelde account en voeg een nieuw account toe met het API-token dat je net aanmaakte.
 
+## De PyCharm-plugin aanvaardt mijn API token niet meer, wat moet ik doen?
+
+Krijg je in PyCharm de melding "Invalid or missing account credentials", dan is je API token waarschijnlijk verlopen of ingetrokken. Vervang het door een nieuw token:
+
+1. [Maak een nieuw API token aan](/nl/faq/api-tokens/#hoe-maak-ik-een-api-token-aan).
+2. Dien je oplossing opnieuw in vanuit PyCharm. De plugin vraagt je dan om je aan te melden bij Dodona.
+3. Plak het nieuwe token in het veld `Token` en klik op `Sign In`.
+
 ## Hoe installeer ik de VS Code-extensie?
 
 Zo installeer je de Dodona-extensie voor Visual Studio Code:
@@ -87,3 +95,11 @@ Volg deze stappen om de Dodona VS Code extensie te gebruiken:
 
 3. **Controleer het resultaat:** Na een paar seconden zou er rechtsonder een pop-up moeten verschijnen met het resultaat van je oplossing. Als je op de knop 'View results' klikt, wordt het resultaat in een nieuw browservenster geopend. Je kunt je oplossing zo vaak als je wilt insturen door hetzelfde commando te herhalen.
   ![juiste oplossing](./vs-correct.png)
+
+## De VS Code-extensie aanvaardt mijn API token niet meer, wat moet ik doen?
+
+Krijg je in VS Code de melding "You have configured an invalid API token", dan is je API token waarschijnlijk verlopen of ingetrokken. Vervang het door een nieuw token:
+
+1. [Maak een nieuw API token aan](/nl/faq/api-tokens/#hoe-maak-ik-een-api-token-aan).
+2. Klik op `Open Settings` in de melding. Je kan de instellingen ook zelf openen, zoals beschreven in [de installatie-instructies](#hoe-installeer-ik-de-vs-code-extensie).
+3. Vervang het oude token in het tekstvak door het nieuwe.

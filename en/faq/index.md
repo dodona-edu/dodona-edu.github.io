@@ -12,11 +12,15 @@ In this FAQ section you will find answers to the most frequently asked questions
 - [I have created a course for my students, but only some of them can see it. What is going on?](./accounts/#i-have-created-a-course-for-my-students-but-only-some-of-them-can-see-it-what-is-going-on)
 - [My name or email is wrong, how can I change it?](./accounts/#my-name-or-email-is-wrong-how-can-i-change-it)
 - [I get a warning that my time zone is wrong, what should I do?](./accounts/#i-get-a-warning-that-my-time-zone-is-wrong-what-should-i-do)
+- [How long do I stay signed in?](./accounts/#how-long-do-i-stay-signed-in)
+- [How do I sign out of Dodona on another device?](./accounts/#how-do-i-sign-out-of-dodona-on-another-device)
 - [How do I get teacher rights?](./accounts/#how-do-i-get-teacher-rights)
 
 ## API and API tokens
 - [What is an API token?](./api-tokens/#what-is-an-api-token)
 - [How do I create an API token?](./api-tokens/#how-do-i-create-an-api-token)
+- [How long does an API token stay valid?](./api-tokens/#how-long-does-an-api-token-stay-valid)
+- [My API token no longer works, what should I do?](./api-tokens/#my-api-token-no-longer-works-what-should-i-do)
 - [How can I use the Dodona API?](./api-tokens/#how-can-i-use-the-dodona-api)
 
 ## Courses
@@ -40,8 +44,10 @@ In this FAQ section you will find answers to the most frequently asked questions
 - [What is an IDE plugin?](./ide-plugins/#what-is-an-ide-plugin)
 - [How do I install the PyCharm plugin?](./ide-plugins/#how-do-i-install-the-pycharm-plugin)
 - [How can I use the PyCharm plugin?](./ide-plugins/#how-can-i-use-the-pycharm-plugin)
+- [The PyCharm plugin no longer accepts my API token, what should I do?](./ide-plugins/#the-pycharm-plugin-no-longer-accepts-my-api-token-what-should-i-do)
 - [How do I install the VS Code extension?](./ide-plugins/#how-do-i-install-the-vs-code-extension)
 - [How can I use the VS Code extension?](./ide-plugins/#how-can-i-use-the-vs-code-extension)
+- [The VS Code extension no longer accepts my API token, what should I do?](./ide-plugins/#the-vs-code-extension-no-longer-accepts-my-api-token-what-should-i-do)
 
 ## Notifications
 - [When do I receive notifications?](./notifications/#when-do-i-receive-notifications)

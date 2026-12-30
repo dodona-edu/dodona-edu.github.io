@@ -79,6 +79,12 @@ If the time zone in your user profile does not match the time zone of your devic
 
 Click the `Switch to ...` button in the warning (for example `Switch to Brussels`) to use the time zone of your device from now on. The page reloads and all times are shown in your new time zone. If you want another time zone, follow the `pick another time zone` link in the warning to edit your profile. The warning disappears as soon as the time zone in your profile matches the time zone of your device.
 
+## Managing Where You Are Signed In
+
+You stay signed in for as long as you keep using Dodona. After 30 days without a visit, you have to sign in again. On the sign-in page, the method you last used in that browser is shown first.
+
+The `Sign-in and security` card on your profile page shows in how many browsers you are signed in and how many API tokens you have. Click on `Active sessions` to see the list of those browsers and to sign out in a browser you no longer use, for example on a school computer. You can read how to do this in [How do I sign out of Dodona on another device?](/en/faq/accounts/#how-do-i-sign-out-of-dodona-on-another-device)
+
 ## Selecting a Theme
 
 Dodona has a light and a dark theme. Open the user menu on the right side of the navigation bar and choose `Light`, `Dark`, or `System` under the `Theme` heading. If you select `System` (the default), Dodona follows the theme preference of your device.
