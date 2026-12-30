@@ -33,7 +33,7 @@ export default defineConfig({
   // Common theme options for all languages.
   // https://vitepress.dev/reference/default-theme-config
   themeConfig: {
-    logo: 'icon.png',
+    logo: '/icon.png',
 
     externalLinkIcon: true,
 
