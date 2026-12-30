@@ -161,7 +161,13 @@ Dodona weigert een bestand, en behoudt het vorige, als het bestand:
 * geen `.seb`-bestand is dat Dodona kan lezen;
 * een blokkeerregel in de URL-filter heeft die Dodona kan blokkeren, zoals `*` of `dodona.be`. Een blokkeerregel met een reguliere expressie wordt altijd geweigerd, omdat Dodona die niet kan controleren: gebruik een regel zonder reguliere expressie, zoals `facebook.com`.
 
-De melding onder het veld noemt het geweigerde bestand en de reden. Om je bestand te verwijderen, klik je op de prullenbak naast het veld en bewaar je het formulier.
+De melding onder het veld noemt het geweigerde bestand en de reden.
+
+Zodra er een bestand bewaard is, toont het formulier de naam ervan. Je kan het daarna nog aanpassen:
+
+* Om het bestand te downloaden, klik je op de naam. Je krijgt de instellingen die je zelf hebt geüpload, niet de versie die Dodona aanpast voor je studenten. Zo kan je het bestand bewerken in de configuratietool en opnieuw uploaden. Enkel cursusbeheerders kunnen het downloaden.
+* Om een ander bestand te uploaden, klik je op `Vervang`, kies je het bestand en bewaar je het formulier.
+* Om het bestand te verwijderen, klik je op de prullenbak en bewaar je het formulier. Zolang je niet bewaart, haal je het bestand terug met `Ongedaan maken`.
 
 #### Wat Dodona instelt in je bestand
 
