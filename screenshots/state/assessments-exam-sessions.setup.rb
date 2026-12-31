@@ -48,7 +48,7 @@ end
 # In progress #1, with a submitted solution.
 with_actor(in_progress1) do
   ExamSession.create!(series: series, user: in_progress1, started_at: 12.minutes.ago)
-  Submission.create!(user: in_progress1, exercise: series.exercises.first, course: series.course,
+  Submission.create!(user: in_progress1, exercise: series.activities.find(&:exercise?), course: series.course,
                       series: series, code: "print('exam answer')\n", evaluate: false, skip_rate_limit_check: true)
 end
 

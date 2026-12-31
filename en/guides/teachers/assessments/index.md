@@ -74,7 +74,7 @@ During the exam, the assessment overview is your control room. You reach it via 
 
 ![Assessment overview page with the status panel, the not-yet-started/in-progress/stopped counters, the timeline callout, and the sessions table listing started and stopped times per student](assessment-overview-en.png)
 
-At the top you find the assessment status panel with the current phase (`Not yet started`, `In progress`, `Stopped, awaiting publication` or `Published`) and the effective settings: `Dodona access` (`Restricted` or `Unrestricted`), `Password` (`Required`, with the `Show` button, or `Not required`) and `Auto-stop` (`Enabled` or `Disabled`). An assessment that requires Safe Exam Browser also shows a `Safe Exam Browser` row, with a `Show` button for the [quit password](#setting-it-up). Next to it, three counters show how many students are `Not yet started`, `In progress` and `Stopped`; clicking a counter filters the table below.
+At the top you find the assessment status panel with the current phase (`Not yet started`, `In progress`, `Ended, awaiting publication` or `Published`) and the effective settings: `Dodona access` (`Restricted` or `Unrestricted`), `Password` (`Required`, with the `Show` button, or `Not required`) and `Auto-stop` (`Enabled` or `Disabled`). An assessment that requires Safe Exam Browser also shows a `Safe Exam Browser` row, with a `Show` button for the [quit password](#setting-it-up). Next to it, three counters show how many students are `Not yet started`, `In progress` and `Stopped`; clicking a counter filters the table below.
 
 The table lists every student in the course with their `Started at` and `Stopped at` times. You can search by name, filter on `Member labels`, `Started` and `Stopped`, and sort the columns. Per row you can:
 
@@ -82,16 +82,25 @@ The table lists every student in the course with their `Started at` and `Stopped
 * `Re-open session`: undo a stop. The student can start the assessment again in a fresh browser session and continues with all previous work preserved. This is also how you restore access for a student whose browser crashed: first `Stop session`, then `Re-open session`.
 * View that student's personal timeline of assessment events.
 
-## Stopping the assessment
+Above the table, the `Stop sessions` and `Reopen sessions` buttons do the same for several students at once. They only apply to the students matching the current filters: each button shows for how many students, and pointing at it highlights their rows. For example, filter on a label to stop or reopen the sessions of one class group. `Reopen sessions` also reopens the sessions of students who finalized the assessment themselves.
 
-There are several ways an assessment session ends:
+Once the assessment is published, you can no longer stop or reopen sessions. To do so anyway, first [unpublish the assessment](#publishing-the-results).
+
+## Ending the assessment
+
+When the time is up, click `End assessment` on the series. This stops all ongoing sessions, and students who haven't started yet will no longer be able to start. The assessment phase then changes to `Ended, awaiting publication`. Students cannot view the exercises or their submissions at this point; the series shows them a message that their answers have been saved.
+
+If you enabled `Automatically stop assessment sessions`, Dodona ends the assessment for you at the deadline. The setting then turns itself off, and the status panel shows `Auto-stop` as `Disabled`, so you can still reopen a session after the deadline.
+
+The assessment also has to be ended when all students have finalized it: until then, it stays `In progress`. So you can safely try the assessment beforehand with a test student: when that student finalizes it, the assessment doesn't end for the rest of the class.
+
+The session of a single student or a group can stop earlier, without ending the assessment:
 
 * The student finalizes their own assessment with `Finalize assessment`.
 * You stop an individual session with `Stop session` on the assessment overview.
-* You stop everyone at once. The `Stop sessions` button above the table on the assessment overview stops only the sessions matching the current filters, which lets you, for example, stop one class group by filtering on their label first. The `Stop assessment` button on the series itself ends all ongoing sessions, and students who haven't started yet will no longer be able to start.
-* Dodona stops all sessions automatically at the deadline, if you enabled `Automatically stop assessment sessions`. The setting then turns itself off, and the status panel shows `Auto-stop` as `Disabled`, so you can still reopen a session after the deadline.
+* You stop the sessions of a group with `Stop sessions` on the assessment overview, for example one class group that has less time.
 
-Once every session is stopped, the assessment phase changes to `Stopped, awaiting publication`. Students cannot view the exercises or their submissions at this point; the series shows them a message that their answers have been saved.
+Ended the assessment too early, or does a student need more time? Reopen the sessions of the students concerned on the assessment overview, which you now find in the series action menu. The assessment is then `In progress` again, so end it again afterwards.
 
 ## Publishing the results
 

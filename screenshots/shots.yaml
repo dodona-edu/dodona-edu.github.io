@@ -1902,7 +1902,7 @@ shots:
 #                              sessions, a few stopped (one stopped_by teacher, one
 #                              handed in by the student), the rest not started, plus
 #                              the exam log rows those create -- drives ASSESS-3/4.
-#   assessments-exam-over      all sessions stopped, exam_released false -- drives
+#   assessments-exam-over      all sessions stopped, the assessment ended, not published -- drives
 #                              ASSESS-5's "Publish assessment" button.
 #
 # The exam series only gets an id when its scenario first runs, and that id is not a
@@ -1959,7 +1959,7 @@ shots:
       - status panel (Status/Dodona access/Password/Auto-stop rows, Show button)
       - Not yet started / In progress / Stopped counter cards with nonzero counts
       - Timeline callout with View full timeline button
-      - Stop sessions action next to the search bar
+      - '"Showing all ... students" line with the Stop sessions and Reopen sessions buttons above the table, each with a number of students'
       - sessions table with Started at/Stopped at values, per-row stop/reopen/timeline
         buttons and a "Closed before starting" row
 
@@ -2013,7 +2013,7 @@ shots:
     must_show:
       - '"This assessment has ended." students-cannot-view banner on the series card'
       - filled Publish assessment button
-      - status panel phase "Stopped, awaiting publication"
+      - status panel phase "Ended, awaiting publication"
 
 ---
 # Shots for the AI draft answers FAQ entries (en+nl faq/annotations: "How do AI draft
