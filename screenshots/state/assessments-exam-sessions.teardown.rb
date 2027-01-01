@@ -14,6 +14,7 @@ series = series_id && Series.find_by(id: series_id)
 if series
   series.exam_logs.destroy_all
   series.exam_sessions.destroy_all
+  series.update!(exam_phase: :before)
   puts "assessments-exam-sessions: cleared sessions/logs for series #{series.id}"
 else
   puts 'assessments-exam-sessions: no exam series found (already torn down), nothing to clear'

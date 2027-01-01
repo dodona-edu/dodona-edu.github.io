@@ -48,6 +48,7 @@ series.update!(
 # Reset to the "no sessions" baseline on every run.
 series.exam_logs.destroy_all
 series.exam_sessions.destroy_all
+series.update!(exam_phase: :before)
 
 # Two activities, from the repositories already usable on course 11 (verified live:
 # course 11's usable_repositories are #1 "Example Python Activities" and #2 "A lot of

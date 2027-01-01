@@ -15,6 +15,7 @@ if series
   series.exam_logs.destroy_all
   series.exam_sessions.destroy_all
   series.update!(exam_released: false) if series.exam_released?
+  series.update!(exam_phase: :before)
   puts "assessments-exam-over: cleared sessions/logs for series #{series.id}"
 else
   puts 'assessments-exam-over: no exam series found (already torn down), nothing to clear'

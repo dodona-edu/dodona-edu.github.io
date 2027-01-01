@@ -74,7 +74,7 @@ Tijdens het examen is het toetsoverzicht je controlekamer. Je bereikt het via de
 
 ![Toetsoverzicht met het statuspaneel, de tellers voor nog niet gestart/bezig/gestopt, de tijdslijn-callout en de sessietabel met gestart- en gestoptijdstippen per student](assessment-overview-nl.png)
 
-Bovenaan vind je het statuspaneel van de toets met de huidige fase (`Nog niet gestart`, `Bezig`, `Gestopt, klaar om vrij te geven` of `Vrijgegeven`) en de actieve instellingen: `Dodona-toegang` (`Beperkt` of `Onbeperkt`), `Wachtwoord` (`Vereist`, met de knop `Tonen`, of `Niet vereist`) en `Automatisch stoppen` (`Ingeschakeld` of `Uitgeschakeld`). Een toets die Safe Exam Browser vereist, toont ook een rij `Safe Exam Browser`, met een knop `Tonen` voor het [afsluitwachtwoord](#instellen). Daarnaast tonen drie tellers hoeveel studenten `Nog niet gestart`, `Bezig` en `Gestopt` zijn; klik op een teller om de tabel eronder te filteren.
+Bovenaan vind je het statuspaneel van de toets met de huidige fase (`Nog niet gestart`, `Bezig`, `Beëindigd, klaar om vrij te geven` of `Vrijgegeven`) en de actieve instellingen: `Dodona-toegang` (`Beperkt` of `Onbeperkt`), `Wachtwoord` (`Vereist`, met de knop `Tonen`, of `Niet vereist`) en `Automatisch stoppen` (`Ingeschakeld` of `Uitgeschakeld`). Een toets die Safe Exam Browser vereist, toont ook een rij `Safe Exam Browser`, met een knop `Tonen` voor het [afsluitwachtwoord](#instellen). Daarnaast tonen drie tellers hoeveel studenten `Nog niet gestart`, `Bezig` en `Gestopt` zijn; klik op een teller om de tabel eronder te filteren.
 
 De tabel toont elke student van de cursus met de tijdstippen `Gestart op` en `Gestopt op`. Je kan zoeken op naam, filteren op `Gebruikerlabels`, `Gestart` en `Gestopt`, en de kolommen sorteren. Per rij kan je:
 
@@ -82,16 +82,25 @@ De tabel toont elke student van de cursus met de tijdstippen `Gestart op` en `Ge
 * `Heropen sessie`: maak een stop ongedaan. De student kan de toets opnieuw starten in een verse browsersessie en gaat verder met behoud van al het eerdere werk. Zo herstel je ook de toegang van een student van wie de browser crashte: eerst `Stop sessie`, daarna `Heropen sessie`.
 * De persoonlijke tijdslijn van toetsgebeurtenissen van die student bekijken.
 
-## De toets stoppen
+Boven de tabel doen de knoppen `Stop sessies` en `Heropen sessies` hetzelfde voor meerdere studenten tegelijk. Ze gelden enkel voor de studenten die voldoen aan de huidige filters: elke knop toont voor hoeveel studenten, en als je de knop aanwijst, lichten hun rijen op. Filter bijvoorbeeld op een label om de sessies van één klasgroep te stoppen of te heropenen. `Heropen sessies` heropent ook de sessies van studenten die de toets zelf afgerond hebben.
 
-Een toetssessie kan op verschillende manieren eindigen:
+Zodra de toets vrijgegeven is, kan je geen sessies meer stoppen of heropenen. Wil je dat toch doen, [verberg de toets](#de-resultaten-vrijgeven) dan eerst opnieuw.
+
+## De toets beëindigen
+
+Als de tijd om is, klik je op `Toets beëindigen` op de reeks. Dat stopt alle lopende sessies, en studenten die nog niet gestart zijn, kunnen daarna niet meer starten. De fase van de toets verandert dan naar `Beëindigd, klaar om vrij te geven`. Studenten kunnen de oefeningen en hun oplossingen op dat moment niet bekijken; de reeks toont hun een melding dat hun oplossingen opgeslagen zijn.
+
+Heb je `Toetssessies automatisch stoppen` ingeschakeld, dan beëindigt Dodona de toets voor jou op de deadline. De instelling schakelt zichzelf daarna uit, en het statuspaneel toont `Automatisch stoppen` als `Uitgeschakeld`, zodat je na de deadline nog een sessie kan heropenen.
+
+Ook als alle studenten de toets afgerond hebben, moet je ze nog beëindigen: tot dan blijft ze `Bezig`. Je kan de toets dus gerust vooraf uitproberen met een teststudent: als die de toets afrondt, eindigt ze niet voor de rest van de klas.
+
+De sessie van één student of een groep kan vroeger stoppen, zonder dat de toets eindigt:
 
 * De student rondt zelf de toets af met `Toets afronden`.
 * Jij stopt een individuele sessie met `Stop sessie` op het toetsoverzicht.
-* Jij stopt iedereen tegelijk. De knop `Stop sessies` boven de tabel op het toetsoverzicht stopt enkel de sessies die voldoen aan de huidige filters, waardoor je bijvoorbeeld één klasgroep kan stoppen door eerst op hun label te filteren. De knop `Toets stoppen` op de reeks zelf beëindigt alle lopende sessies, en studenten die nog niet gestart zijn, kunnen daarna niet meer starten.
-* Dodona stopt alle sessies automatisch op de deadline, als je `Toetssessies automatisch stoppen` hebt ingeschakeld. De instelling schakelt zichzelf daarna uit, en het statuspaneel toont `Automatisch stoppen` als `Uitgeschakeld`, zodat je na de deadline nog een sessie kan heropenen.
+* Jij stopt de sessies van een groep met `Stop sessies` op het toetsoverzicht, bijvoorbeeld van één klasgroep die minder tijd krijgt.
 
-Zodra elke sessie gestopt is, verandert de fase van de toets naar `Gestopt, klaar om vrij te geven`. Studenten kunnen de oefeningen en hun oplossingen op dat moment niet bekijken; de reeks toont hun een melding dat hun oplossingen opgeslagen zijn.
+Heb je de toets te vroeg beëindigd, of heeft een student meer tijd nodig? Heropen dan de sessies van die studenten op het toetsoverzicht, dat je nu in het reeks-actiemenu vindt. De toets is dan opnieuw `Bezig`, dus beëindig ze daarna nog eens.
 
 ## De resultaten vrijgeven
 

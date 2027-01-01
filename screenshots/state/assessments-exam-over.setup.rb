@@ -1,7 +1,7 @@
 # bin/rails runner screenshots/state/assessments-exam-over.setup.rb
 #
 # Drives ASSESS-5 (the "Publish assessment" card on the course page): every session on
-# the exam series stopped, exam_released still false. Self-sufficient -- it does not
+# the exam series stopped, exam_phase "over", exam_released still false. Self-sufficient -- it does not
 # depend on assessments-exam-sessions having run (ASSESS-5's state list in shots.yaml is
 # just [assessments-exam-series, assessments-exam-over]), so it creates its own small
 # set of genuinely-started-then-stopped sessions before closing out the rest of the
@@ -41,12 +41,13 @@ attempted.each do |user|
 end
 
 # Stop everyone except user 5: the attempted students' open sessions, plus a "closed
-# before starting" row for the rest -- exactly what Series#stop_exam_sessions! (the
-# method behind both the deadline auto-stop and the real "Publish assessment" flow) does.
+# before starting" row for the rest -- what Series#end_exam! ("End assessment") does for
+# every student. Stopping sessions doesn't end the assessment, so set the phase too.
 remaining_memberships = Course.find(11).course_memberships.student.where.not(user_id: 5)
 Current.set(user: teacher, ip: Faker::Internet.ip_v4_address, user_agent: Faker::Internet.user_agent(vendor: 'edge')) do
   series.stop_exam_sessions!(stopped_by: teacher, course_memberships: remaining_memberships)
 end
+series.update!(exam_phase: :over)
 
 Rails.cache.clear
 puts "assessments-exam-over: series #{series.id} phase=#{series.reload.exam_phase}"
